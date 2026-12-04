@@ -159,4 +159,4 @@ fit models: 60, families: 20, MoE: 15
 non-emb range 0.255-401.651, total range 0.361-405.853
 family sizes: {'qwen3': 7, 'qwen3.5': 7, 'llama3': 6, 'falcon-h1': 5, 'gemma3': 4, 'gemma4': 4, 'mistral3': 4, 'ernie4.5': 3, 'granite4': 3, 'nemotron3': 3, 'exaone4': 2, 'gpt-oss': 2, 'olmo3': 2, 'phi4': 2, 'apertus': 1, 'deepseek': 1, 'hy3': 1, 'ling3': 1, 'llama4': 1, 'nemotron3.5': 1}
 venues: {'RunPod': 47, 'Modal': 7, 'RunPod + NDIF': 6}
-tidy quant vs weights: {('bf16', 'FP8 (official)'): 1, ('bf16', 'MXFP4 experts (native)'): 2, ('bf16', 'bf16'): 51, ('fp8', 'FP8 (official)'): 4, ('fp8', 'FP8 + FP4 experts (native)'): 1, ('fp8-online', 'FP8 (converted at load)'): 1}
+tidy quant vs weights: {('bf16', 'MXFP4 experts (native)'): 2, ('bf16', 'bf16'): 51, ('fp8', 'FP8 (official)'): 5, ('fp8', 'FP8 + FP4 experts (native)'): 1, ('fp8-online', 'FP8 (converted at load)'): 1}

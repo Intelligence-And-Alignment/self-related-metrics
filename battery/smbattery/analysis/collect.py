@@ -154,7 +154,9 @@ SIDELINED = {"B4_af_gap"}
 # Weight precision (`quant` column): "fp8" for official FP8 checkpoints (config `quantization`) and for models whose
 # native release is low precision (NATIVE_QUANT: DeepSeek-V4-Flash ships FP8 weights with FP4 experts); "bf16"
 # otherwise. FP8 models are regular fit points; fits.fp8_sensitivity refits without them.
-NATIVE_QUANT = {"deepseek-v4-flash": "fp8"}
+# llama4-maverick-fp8 is Meta's official FP8 checkpoint (compressed-tensors, detected by vLLM from the checkpoint, so
+# its config has no `quantization` key); it was labelled bf16 before 2026-12-04.
+NATIVE_QUANT = {"deepseek-v4-flash": "fp8", "llama4-maverick-fp8": "fp8"}
 # ONLINE quantization at load (not an official low-precision release): quant column "fp8-online" (still non-bf16,
 # so fp8_sensitivity drops it with the official FP8 points).
 QUANT_OVERRIDE = {"ernie4.5-300b-a47b": "fp8-online"}

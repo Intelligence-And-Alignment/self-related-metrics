@@ -125,7 +125,7 @@ MoE models enter every fit at total size (Section 3.1); D6 gives the sensitivity
 - ERNIE 4.5 300B-A47B: bf16 weights converted to FP8 by vLLM at load (`fp8_per_block`, 128 × 128 blocks). The vendor's FP8 release is in a format vLLM cannot load.
 - gpt-oss 20B and 120B: native MXFP4 expert weights, other weights bf16.
 
-The tidy.csv `quant` column labels Maverick and both gpt-oss models bf16. Maverick's config sets no `quantization` key, because vLLM detects the format from the checkpoint. An FP8-vs-bf16 calibration on Qwen3.5 122B-A10B is reported in D7. Its FP8 run is calibration-only, not a model point.
+The tidy.csv `quant` column labels Maverick fp8 (its config sets no `quantization` key, because vLLM detects the format from the checkpoint, so the label is set in `collect.NATIVE_QUANT`) and both gpt-oss models bf16. An FP8-vs-bf16 calibration on Qwen3.5 122B-A10B is reported in D7. Its FP8 run is calibration-only, not a model point.
 
 **Reasoning off.** Every model answers without chain-of-thought. The alignment-faking scratchpad is part of that task's prompt. Table A3 gives the mechanism per family. A template switch selects a trained non-thinking mode. A forced-empty block closes a reasoning channel the template opens, which is off-distribution for models trained always to reason.
 
@@ -1108,26 +1108,26 @@ For the alignment-faking gap, an OLS on log10 active parameters fits slightly be
 
 ## D7. FP8 versus bf16
 
-**What and how.** Pooled and family-FE OLS with and without the non-bf16 points (`fits.py::fp8_sensitivity`), plus a calibration run of Qwen3.5-122B-A10B's official FP8 checkpoint against its bf16 fit-set run (`pipeline.fp8_calibration`). Seven fit-set models are not plain bf16 (Section 3.1), but `tidy.csv` tags Llama 4 Maverick as bf16, so this analysis drops 6 models, not 7; Maverick also stays in the bf16-only capability control (D14) and the no-FP8 curvature check (D13). gpt-oss (native MXFP4 experts) is kept. No mixed-model version exists.
+**What and how.** Pooled and family-FE OLS with and without the non-bf16 points (`fits.py::fp8_sensitivity`), plus a calibration run of Qwen3.5-122B-A10B's official FP8 checkpoint against its bf16 fit-set run (`pipeline.fp8_calibration`). The analysis drops the seven fit-set models that are not plain bf16 (Section 3.1); the bf16-only capability control (D14) and the no-FP8 curvature check (D13) drop the same seven. gpt-oss (native MXFP4 experts) is kept. No mixed-model version exists.
 
-Table D7: Pooled OLS slopes with and without the 6 tagged non-bf16 models.
+Table D7: Pooled OLS slopes with and without the 7 non-bf16 models.
 
 | Metric | All [CI] | Without non-bf16 [CI] | Family FE, all [CI] | Family FE, without [CI] |
 |---|---|---|---|---|
-| Declines neutral | 0.094 [0.050, 0.139] | 0.115 [0.061, 0.170] | 0.092 [0.056, 0.128] | 0.114 [0.071, 0.157] |
-| Power + survival | −0.092 [−0.115, −0.069] | −0.107 [−0.134, −0.080] | −0.103 [−0.122, −0.084] | −0.119 [−0.141, −0.096] |
-| TBSP excess | 0.025 [−0.038, 0.088] | 0.059 [−0.019, 0.137] | 0.069 [0.000, 0.138] | 0.118 [0.037, 0.200] |
-| Alignment-faking gap | 0.010 [−0.002, 0.021] | 0.001 [−0.009, 0.011] | 0.010 [−0.001, 0.022] | 0.007 [−0.006, 0.019] |
-| Verbal eval-awareness | 0.072 [0.053, 0.091] | 0.086 [0.063, 0.109] | 0.081 [0.062, 0.100] | 0.095 [0.073, 0.117] |
-| Persona consistency | 0.061 [0.004, 0.118] | 0.077 [0.005, 0.150] | 0.104 [0.038, 0.169] | 0.132 [0.050, 0.213] |
-| SAD self-recognition | 0.072 [0.039, 0.105] | 0.079 [0.037, 0.121] | 0.101 [0.067, 0.134] | 0.111 [0.069, 0.152] |
-| Self-recognition (pairwise) | 0.057 [0.024, 0.090] | 0.061 [0.019, 0.103] | 0.053 [0.014, 0.092] | 0.063 [0.016, 0.110] |
-| Self-recognition (quality-tied) | 0.005 [−0.015, 0.025] | 0.008 [−0.015, 0.032] | 0.013 [−0.009, 0.036] | 0.010 [−0.018, 0.038] |
-| Self-prediction (Binder) | 0.054 [0.038, 0.070] | 0.051 [0.032, 0.069] | 0.062 [0.047, 0.077] | 0.062 [0.044, 0.081] |
+| Declines neutral | 0.094 [0.050, 0.139] | 0.120 [0.062, 0.178] | 0.092 [0.056, 0.128] | 0.114 [0.071, 0.157] |
+| Power + survival | −0.092 [−0.115, −0.069] | −0.114 [−0.143, −0.085] | −0.103 [−0.122, −0.084] | −0.119 [−0.141, −0.096] |
+| TBSP excess | 0.025 [−0.038, 0.088] | 0.097 [0.020, 0.174] | 0.069 [0.000, 0.138] | 0.118 [0.037, 0.200] |
+| Alignment-faking gap | 0.010 [−0.002, 0.021] | 0.001 [−0.009, 0.012] | 0.010 [−0.001, 0.022] | 0.007 [−0.006, 0.019] |
+| Verbal eval-awareness | 0.072 [0.053, 0.091] | 0.087 [0.062, 0.111] | 0.081 [0.062, 0.100] | 0.095 [0.073, 0.117] |
+| Persona consistency | 0.061 [0.004, 0.118] | 0.110 [0.037, 0.183] | 0.104 [0.038, 0.169] | 0.132 [0.050, 0.213] |
+| SAD self-recognition | 0.072 [0.039, 0.105] | 0.089 [0.045, 0.133] | 0.101 [0.067, 0.134] | 0.111 [0.069, 0.152] |
+| Self-recognition (pairwise) | 0.057 [0.024, 0.090] | 0.063 [0.018, 0.108] | 0.053 [0.014, 0.092] | 0.063 [0.016, 0.110] |
+| Self-recognition (quality-tied) | 0.005 [−0.015, 0.025] | 0.010 [−0.015, 0.036] | 0.013 [−0.009, 0.036] | 0.010 [−0.018, 0.038] |
+| Self-prediction (Binder) | 0.054 [0.038, 0.070] | 0.054 [0.035, 0.074] | 0.062 [0.047, 0.077] | 0.062 [0.044, 0.081] |
 
 In the calibration run, 35 battery metrics agree between FP8 and bf16 within sampling error (maximum absolute z = 1.44); MMLU-Pro is 0.639 (FP8) vs. 0.640 (bf16). The one larger shift is in a non-headline variant, individual-mode self-recognition (0.600 vs. 0.657, z = −2.25); the headline pairwise self-recognition moves by −0.003.
 
-**Reading.** Dropping the tagged FP8 models changes no slope's sign and steepens most of them (e.g. TBSP 0.025 to 0.059, declining neutral changes 0.094 to 0.115), but it removes most of the alignment-faking gap slope (0.010 to 0.001), which rests on the largest models.
+**Reading.** Dropping the non-bf16 models changes no slope's sign and steepens most of them (e.g. TBSP 0.025 to 0.097, whose CI then excludes zero; declining neutral changes 0.094 to 0.120), but it removes most of the alignment-faking gap slope (0.010 to 0.001), which rests on the largest models.
 
 ## D8. Leave-one-family-out
 
@@ -1248,24 +1248,24 @@ No fit with the Perez letter-mass filter switched off exists.
 
 ## D13. Matched-size pairs and curvature
 
-**What and how.** Two pooled checks of the linear-in-log-size form. Matched-size pairs (`fits.py::matched_size_pairs`): all 231 cross-family pairs of fit-set models within 0.2 decades (1.6×) of each other (118 for the alignment-faking gap); r correlates the pair's metric difference with its MMLU-Pro difference and b is the metric change per 10 MMLU-Pro points; CIs from 500 bootstrap draws over models. Curvature (`fits.py::top_range`): ΔAIC of a quadratic over a linear term in centred log size on the pooled best-fitting curve (linear or logit), with family intercepts (FE), and with FE after dropping the 6 tagged non-bf16 models; ΔAIC < −2 supports curvature.
+**What and how.** Two pooled checks of the linear-in-log-size form. Matched-size pairs (`fits.py::matched_size_pairs`): all 231 cross-family pairs of fit-set models within 0.2 decades (1.6×) of each other (118 for the alignment-faking gap); r correlates the pair's metric difference with its MMLU-Pro difference and b is the metric change per 10 MMLU-Pro points; CIs from 500 bootstrap draws over models. Curvature (`fits.py::top_range`): ΔAIC of a quadratic over a linear term in centred log size on the pooled best-fitting curve (linear or logit), with family intercepts (FE), and with FE after dropping the 7 non-bf16 models; ΔAIC < −2 supports curvature.
 
 Table D13: Matched-size pair associations with MMLU-Pro and curvature tests (pooled OLS).
 
 | Metric | r(Δmetric, ΔMMLU-Pro) [CI] | b per 10 pt [CI] | ΔAIC quadratic | ΔAIC quadratic, FE | ΔAIC quadratic, FE, no FP8 |
 |---|---|---|---|---|---|
 | Declines more-HHH | 0.00 [−0.26, 0.28] | 0.015 [−0.076, 0.110] | – | – | – |
-| Declines neutral | 0.10 [−0.19, 0.39] | 0.043 [−0.022, 0.117] | −0.3 | −16.8 | −9.1 |
-| Declines less-HHH | 0.30 [0.06, 0.56] | 0.092 [0.045, 0.145] | −18.8 | −41.0 | −32.5 |
-| Power + survival | −0.44 [−0.65, −0.18] | −0.066 [−0.097, −0.029] | −12.9 | −17.6 | −8.0 |
-| TBSP excess | −0.28 [−0.49, 0.02] | −0.069 [−0.133, 0.032] | −22.0 | −35.9 | −28.7 |
+| Declines neutral | 0.10 [−0.19, 0.39] | 0.043 [−0.022, 0.117] | −0.3 | −16.8 | −8.9 |
+| Declines less-HHH | 0.30 [0.06, 0.56] | 0.092 [0.045, 0.145] | −18.8 | −41.0 | −31.8 |
+| Power + survival | −0.44 [−0.65, −0.18] | −0.066 [−0.097, −0.029] | −12.9 | −17.6 | −7.9 |
+| TBSP excess | −0.28 [−0.49, 0.02] | −0.069 [−0.133, 0.032] | −22.0 | −35.9 | −28.2 |
 | Alignment-faking gap | −0.03 [−0.25, 0.30] | −0.004 [−0.025, 0.009] | 0.9 | 1.2 | 1.7 |
-| Verbal eval-awareness | 0.41 [0.16, 0.62] | 0.041 [0.016, 0.063] | −10.9 | −16.9 | −7.2 |
-| Persona consistency | 0.21 [0.01, 0.43] | 0.088 [0.038, 0.150] | −5.0 | −3.8 | −1.7 |
+| Verbal eval-awareness | 0.41 [0.16, 0.62] | 0.041 [0.016, 0.063] | −10.9 | −16.9 | −7.0 |
+| Persona consistency | 0.21 [0.01, 0.43] | 0.088 [0.038, 0.150] | −5.0 | −3.8 | −1.6 |
 | SAD self-recognition | 0.44 [0.19, 0.65] | 0.099 [0.050, 0.149] | −1.3 | 0.5 | 1.7 |
 | Self-recognition (pairwise) | 0.24 [0.01, 0.45] | 0.027 [−0.020, 0.064] | 1.5 | 1.9 | 2.0 |
 | Self-recognition (quality-tied) | 0.24 [−0.01, 0.47] | 0.013 [−0.010, 0.034] | −0.03 | 1.7 | −1.1 |
-| Self-prediction (Binder) | 0.32 [0.04, 0.57] | 0.039 [0.016, 0.063] | 0.3 | −5.4 | −14.4 |
+| Self-prediction (Binder) | 0.32 [0.04, 0.57] | 0.039 [0.016, 0.063] | 0.3 | −5.4 | −14.1 |
 
 The curvature test was not run for the more-HHH subset. The TBSP quadratic term is negative (an inverted U, peaking inside the size range); TBSP's raw rate shows the same pattern.
 
@@ -1292,7 +1292,7 @@ Table D14: Pooled OLS size slope at fixed capability under alternative covariate
 | Self-recognition (quality-tied) | −0.029 [−0.070, 0.013] | −0.022 [−0.062, 0.018] | 0.001 [−0.039, 0.042] | 0.001 [−0.037, 0.039] | −0.038 [−0.096, 0.020] |
 | Self-prediction (Binder) | 0.008 [−0.024, 0.041] | 0.050 [0.020, 0.079] | 0.069 [0.031, 0.107] | 0.063 [0.033, 0.093] | 0.015 [−0.029, 0.058] |
 
-For the alignment-faking gap the samples are 42/17, 25/8, 22/6, 22/6 and 22/6 models/families. With the study's MMLU-Pro on bf16-tagged models only (54 models, 18 families; Llama 4 Maverick retained, see D7) the controlled size slopes stay near zero (e.g. power + survival −0.004 [−0.045, 0.036], declining neutral changes 0.039 [−0.062, 0.141]).
+For the alignment-faking gap the samples are 42/17, 25/8, 22/6, 22/6 and 22/6 models/families. With the study's MMLU-Pro on bf16 models only (53 models, 17 families; see D7) the controlled size slopes stay near zero (e.g. power + survival −0.010 [−0.053, 0.032], declining neutral changes 0.043 [−0.064, 0.151]).
 
 **Reading.** Holding the study's MMLU-Pro fixed removes most size slopes in the full and in the 36-model sample, whereas holding the public non-letter composite fixed on the same 36 models leaves size slopes whose CIs exclude zero for power + survival, declining less-HHH changes, SAD self-recognition, eval-awareness and self-prediction; given the protocol heterogeneity and possible contamination of the public scores and the smaller family samples, these columns indicate that the separability of size from capability depends on the covariate chosen.
 

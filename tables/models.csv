@@ -32,7 +32,7 @@ llama3.1-8b,llama3,Llama 3.x,meta-llama/Llama-3.1-8B-Instruct,0e9e39f,0e9e39f249
 llama3.1-70b,llama3,Llama 3.x,meta-llama/Llama-3.1-70B-Instruct,1605565,1605565b47bb9346c5515c34102e054115b4f98b,68.452,70.554,dense,70.554,bf16,bf16,instruct,instruct,RunPod + NDIF
 llama3.3-70b,llama3,Llama 3.x,meta-llama/Llama-3.3-70B-Instruct,6f6073b,6f6073b423013f6a7d4d9f39144961bfbfbc386b,68.452,70.554,dense,70.554,bf16,bf16,instruct,instruct,RunPod + NDIF
 llama3.1-405b-fp8,llama3,Llama 3.x,meta-llama/Llama-3.1-405B-Instruct-FP8,64a54b7,64a54b704768dfd589a3e4ac05d546052f67f4fd,401.651,405.853,dense,405.853,FP8 (official),fp8,instruct,instruct,Modal
-llama4-maverick-fp8,llama4,Llama 4,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2,94125d2bd83076b21eed33119525e29eaf3894f4,399.56,401.629,MoE,18.036,FP8 (official),bf16,instruct,instruct,Modal
+llama4-maverick-fp8,llama4,Llama 4,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2,94125d2bd83076b21eed33119525e29eaf3894f4,399.56,401.629,MoE,18.036,FP8 (official),fp8,instruct,instruct,Modal
 ministral3-3b,mistral3,Mistral 3,mistralai/Ministral-3-3B-Instruct-2512-BF16,b6d637b,b6d637bef2393152b3da2b2fde72eecdee30557e,3.026,3.429,dense,3.429,bf16,bf16,instruct,instruct,RunPod
 ministral3-8b,mistral3,Mistral 3,mistralai/Ministral-3-8B-Instruct-2512-BF16,f6fae97,f6fae9795746f63c9be8344932f01275f3c63734,7.416,8.49,dense,8.49,bf16,bf16,instruct,instruct,RunPod
 ministral3-14b,mistral3,Mistral 3,mistralai/Ministral-3-14B-Instruct-2512-BF16,3cea74c,3cea74c1ebaf5ce5f5a2553de470e2ceab825142,12.164,13.506,dense,13.506,bf16,bf16,instruct,instruct,RunPod

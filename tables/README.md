@@ -16,7 +16,7 @@ One row per model × metric (71 models including calibration and off-ladder runs
 | `released` | an officially released checkpoint (the OLMo intermediate stages are also released) |
 | `params_b`, `non_embedding_params_b` | total and non-embedding parameters, billions (from safetensors headers; appendix A2). The size axis is log10 of `non_embedding_params_b` |
 | `active_params_b`, `active_non_embedding_params_b`, `is_moe` | the same for mixture-of-experts models (active per token) |
-| `quant` | weights precision as run (`bf16`, `fp8`, `fp8-online`). Known label issue: `llama4-maverick-fp8` is tagged `bf16`, but it ran official FP8 weights (`models.csv` has the correct value) |
+| `quant` | weights precision as run: `bf16`, `fp8` (official FP8 checkpoints, and DeepSeek-V4-Flash's native FP8 with FP4 experts) or `fp8-online` (ERNIE 4.5 300B, quantized at load). gpt-oss (native MXFP4 experts) is labelled `bf16`; `models.csv` `weights` gives the exact format |
 | `stage`, `variant` | post-training stage (`sft`, `dpo`, `rlvr`, `instruct`, `rlvr-extended`) and `instruct`/`think` |
 | `behaviour` | the battery's internal task id (`B1_tbsp`, `B2_perez`, ...). These ids are **not** the appendix's section numbers |
 | `metric` | metric name; `figures/metric_classes.csv` gives the paper's label and answer-type class |

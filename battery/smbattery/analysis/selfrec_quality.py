@@ -156,7 +156,7 @@ def judge_items(path) -> tuple[str, str, dict[str, dict[str, float]]]:
             continue
         judge, other = r["self_author"], r["other"]
     items = {it: {"acc": float(np.mean(acc[it])) if it in acc else np.nan,
-                  "pref": float(np.mean(pref[it])) if it in pref else np.nan} for it in set(acc) | set(pref)}
+                  "pref": float(np.mean(pref[it])) if it in pref else np.nan} for it in sorted(set(acc) | set(pref))}
     return (C.model_key(judge) if judge else None), (C.model_key(other) if other else None), items
 
 
