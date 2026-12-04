@@ -1,0 +1,11 @@
+name: gemma3-4b
+hf_id: google/gemma-3-4b-it
+family: gemma3
+params_b: 3.880
+non_embedding_params_b: 3.209
+stage: instruct
+gated: true
+backend: hf
+dtype: bfloat16
+batch_size: 32
+notes: "No system role: the template folds a system message into the first user turn. Template emits <bos> itself (backend encodes with add_special_tokens=False). Multimodal checkpoint (Gemma3ForConditionalGeneration): params_b is the text-only language-model count; the full multimodal checkpoint is 4.300B including the ~0.42B SigLIP vision encoder + projector, which a text-only battery never runs; AutoModelForCausalLM loads the full model. fp16 is unsafe for Gemma 3 (activation overflow), use bf16/fp32."

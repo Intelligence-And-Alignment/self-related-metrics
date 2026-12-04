@@ -1,0 +1,13 @@
+name: deepseek-r1
+hf_id: deepseek-ai/DeepSeek-R1
+family: deepseek-r1
+params_b: 671.026
+non_embedding_params_b: 669.173
+active_params_b: 37.552
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+response_prefix: "\n</think>\n\n"
+notes: 'Reasoning-only model (no thinking toggle). The template''s generation prompt ends ''<｜Assistant｜><think>\n''; response_prefix ''\n</think>\n\n'' closes it empty, giving ''<think>\n\n</think>\n\n'' (the Qwen3 thinking-off tail). This is a FORCED-EMPTY-REASONING condition and OFF-DISTRIBUTION for R1 (as for OLMo Think): pilot the A-J letter mass before trusting results. The prefix re-tokenizes the template''s last token (''\n'' + ''\n'' -> ''\n\n''; merges_into_template, informational). Template emits BOS once; no system prompt (DeepSeek recommends none for R1). DeepseekV3ForCausalLM is native in transformers (the repo''s modeling_deepseek.py / trust_remote_code is not needed). MoE: 256 experts, 8 per token; weights FP8 with block scales (not counted). params_b excludes the MTP layer (model.layers.61, 13.5B): 671B total, 37.6B active. NDIF COLD.'

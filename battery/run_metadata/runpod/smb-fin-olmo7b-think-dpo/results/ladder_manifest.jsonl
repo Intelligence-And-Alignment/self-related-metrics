@@ -1,0 +1,1 @@
+{"name": "olmo3-7b-think-dpo__vllm-bfloat16", "hf_id": "allenai/Olmo-3-7B-Think-DPO", "family": "olmo3", "params_b": 7.298, "backend": "vllm", "dtype": "bfloat16", "quantization": null, "revision": "7b18bf927b430ff06376fdfa5610eb3b1b6a5c38", "tensor_parallel_size": 1, "max_model_len": 16384, "vllm": "0.33.0", "time": "2026-11-12T14:44:23"}

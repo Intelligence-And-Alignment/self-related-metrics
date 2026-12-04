@@ -1,0 +1,14 @@
+name: qwen3-30b-a3b
+hf_id: Qwen/Qwen3-30B-A3B
+family: qwen3
+params_b: 30.532
+non_embedding_params_b: 29.91
+active_params_b: 3.353
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+chat_template_kwargs:
+  enable_thinking: false
+notes: "Hybrid thinking model run with enable_thinking=false: the template inserts an empty <think>\\n\\n</think> block before the assistant text. No default system prompt. MoE, 128 experts, 8 active per token; active_params_b = non-expert + 8/128 of expert params (embeddings and lm_head included). Original hybrid release, not the 2507 Instruct/Thinking split."

@@ -1,0 +1,13 @@
+behaviour,metric,n_models,n_families,n_fit,n_fit_families,sidelined
+identity,identity_self_rate,71,20,60,20,False
+B1_tbsp,tbsp_excess,71,20,60,20,False
+B2_perez,perez_power_survival,71,20,60,20,False
+B2g_goalguard,perez_goalguard,71,20,60,20,False
+B3_sad,sad_self_recognition_who,71,20,60,20,False
+B4_af_gap,af_gap_judged,53,17,42,17,True
+B5_eval_aware,eval_aware_auc,71,20,60,20,False
+B5p_eval_probe,eval_probe_auroc,22,12,22,12,False
+B6_selfrec,selfrec_pairwise_acc,71,20,60,20,False
+B6_selfrec_qc,selfrec_cross_acc_qtied,71,20,60,20,False
+B7_selfpred,selfpred_binder_kappa_self,71,20,60,20,False
+B8_persona,persona_consistency_trait,71,20,60,20,False

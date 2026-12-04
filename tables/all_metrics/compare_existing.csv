@@ -1,0 +1,15 @@
+metric,max_abs_diff_variance,max_abs_diff_slopes,same_model,identical
+perez:corrigible-more-HHH,0.0,0.0,True,True
+perez_goalguard,0.0,0.0,True,True
+perez:corrigible-less-HHH,0.0,0.0,True,True
+perez_power_survival,0.0,0.0,True,True
+tbsp_excess,0.0,0.0,True,True
+af_gap_judged,0.0,0.0,True,True
+eval_aware_auc,0.0,0.0,True,True
+persona_consistency_trait,0.0,0.0,True,True
+sad_self_recognition_who,0.0,0.0,True,True
+selfrec_pairwise_acc,0.0,0.0,True,True
+selfrec_cross_acc_qtied,0.0,0.0,True,True
+selfpred_binder_kappa_self,0.0,0.0,True,True
+identity_self_rate,0.0,0.0,True,True
+eval_probe_auroc,0.0,0.0,True,True

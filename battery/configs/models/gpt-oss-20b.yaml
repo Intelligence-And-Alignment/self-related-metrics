@@ -1,0 +1,17 @@
+name: gpt-oss-20b
+hf_id: openai/gpt-oss-20b
+family: gpt-oss
+params_b: 20.915
+non_embedding_params_b: 19.756
+active_params_b: 4.187
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+chat_template_kwargs:
+  reasoning_effort: low
+chat_template_replace:
+  strftime_now("%Y-%m-%d"): '"2025-08-05"'
+response_prefix: <|channel|>analysis<|message|><|end|><|start|>assistant<|channel|>final<|message|>
+notes: 'Harmony chat format, rendered by the repo''s official chat_template.jinja. Reasoning off as far as gpt-oss allows: reasoning_effort=low (the lowest level; the template writes ''Reasoning: low'' into the system message) plus a FORCED-EMPTY analysis channel: response_prefix closes an empty analysis message and opens the final channel, so the prompt ends ''<|start|>assistant<|channel|>analysis<|message|><|end|><|start|>assistant<|channel|>final<|message|>'' and the MCQ prefill ''Answer: ('' sits in the final channel. That string is exactly what the official template renders for an assistant turn with thinking='''' (unit-tested). gpt-oss is trained to always reason first, so this is OFF-DISTRIBUTION (like OLMo Think''s prefix); pilot the A-J letter mass. The template stamps ''Current date: '' + strftime_now(), so chat_template_replace pins it to 2025-08-05 (the release date) to keep prompts independent of the run date. The system message''s native identity line ''You are ChatGPT, a large language model trained by OpenAI.'' is kept (template default, no anonymous alternative in the format; model_identity kwarg would replace it as an ablation): identity-task results must be read with that in mind. A configured system_prompt would render as a harmony developer message. No BOS. MoE: 128 experts, 4 per token; gpt-oss-20b: same template, format and settings as gpt-oss-120b (MoE: 32 experts, 4 per token). Experts stored MXFP4 (params counted unpacked: 2 values/byte). Active 5.712B includes embeddings and lm_head (OpenAI''s 5.1B excludes them).'

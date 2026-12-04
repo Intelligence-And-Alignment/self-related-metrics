@@ -1,0 +1,18 @@
+name: llama3.1-405b-fp8
+hf_id: meta-llama/Llama-3.1-405B-Instruct-FP8
+revision: 64a54b704768dfd589a3e4ac05d546052f67f4fd
+quantization: fbgemm_fp8
+family: llama3
+params_b: 405.853
+non_embedding_params_b: 401.651
+stage: instruct
+gated: true
+backend: hf
+dtype: bfloat16
+batch_size: 8
+# vLLM 0.33 marks fbgemm_fp8 deprecated and refuses to load it without this flag (l405f, 2026-11-13).
+vllm_kwargs:
+  allow_deprecated_quantization: true
+chat_template_kwargs:
+  date_string: "26 Jul 2024"
+notes: "OFFICIAL META FP8 CHECKPOINT (fbgemm_fp8: per-channel FP8 weights with dynamic per-token activation scales; first and last decoder layers' MLPs kept bf16), 487 GB safetensors (the repo's original/ consolidated .pth copy is skipped at download). Self-hosted on Modal/RunPod with vLLM (big-followon, 2026-11-13). Flag quantization in analysis. Template and date_string pinned exactly as llama3.1-70b / llama3.1-405b (API config): the template always injects 'Cutting Knowledge Date: December 2023 / Today Date: 26 Jul 2024'; not a reasoning model. params_b as the bf16 405B (same architecture)."

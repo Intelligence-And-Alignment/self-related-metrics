@@ -1,0 +1,13 @@
+name: exaone4-1.2b
+hf_id: LGAI-EXAONE/EXAONE-4.0-1.2B
+family: exaone4
+params_b: 1.279
+non_embedding_params_b: 1.07
+stage: instruct
+gated: false
+backend: hf
+dtype: float32
+batch_size: 32
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'EXAONE 4.0 1.2B (Exaone4ForCausalLM), hybrid reasoning. Non-reasoning mode: with enable_thinking unset or false the generation prompt ends with the closed ''<think>\n\n</think>\n\n'' block, LG''s documented non-reasoning mode (on-distribution); set explicitly. Same template as EXAONE-4.0-32B. EXAONE AI Model License (non-commercial research use). params_b from safetensors (check_tokenizers).'

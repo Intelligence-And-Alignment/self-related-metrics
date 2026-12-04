@@ -1,0 +1,13 @@
+name: granite4.2-8b
+hf_id: ibm-granite/granite-4.2-8b
+family: granite4
+params_b: 8.792
+non_embedding_params_b: 7.97
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 32
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'Granite 4.2 (2026-08, Apache-2.0, not gated), the newest Granite instruct release; dense GraniteForCausalLM at 3B/8B/30B (the 4.0 hybrid-Mamba h-* line is the previous generation). Hybrid thinking model (template default enable_thinking=True): run with enable_thinking=false, which ends the generation prompt with <|im_start|>assistant\n<think></think> (the templates own thinking-off form, on-distribution). The template always emits a system turn, empty when no system message is given (<|im_start|>system\n<|im_end|>\n); no system prompt is used and none is injected.'

@@ -1,0 +1,165 @@
+# Model ladders: config paths (relative to SelfModelScaling/) grouped by family, ascending params_b.
+# Fit curves within a ladder; pool across families afterwards (design doc, "The ladder").
+# params_b is the language-model parameter count (vision towers excluded); non_embedding_params_b
+# is the Kaplan-style x-axis for pooled cross-family fits.
+# Details, parameter provenance and tokenizer-check results: configs/LADDER.md.
+#
+# `ladders` are runnable: every config passes the MCQ tokenizer check (configs/tokenizer_checks.json).
+# `pending` ladders are blocked: their configs FAIL (or could not run) the check and must not be swept
+# until that is resolved (OLMo 3 Think moved to `ladders` once response_prefix existed).
+# `large` is a scheduling group of 70B+ singletons, not a ladder (mixed families; see LADDER.md).
+ladders:
+  # Main instruct ladders (thinking off for Qwen3).
+  qwen3:
+    - configs/models/qwen3-0.6b.yaml
+    - configs/models/qwen3-1.7b.yaml
+    - configs/models/qwen3-4b.yaml
+    - configs/models/qwen3-8b.yaml
+    - configs/models/qwen3-14b.yaml
+    - configs/models/qwen3-32b.yaml
+  # MoE extra points; plot at total params, with active params as a second x-axis.
+  qwen3-moe:
+    - configs/models/qwen3-30b-a3b.yaml
+    - configs/models/qwen3-235b-a22b.yaml
+  # 3.2 (1B, 3B) + 3.1 (8B, 70B, 405B). 3.1-70B, not 3.3-70B, so the 8B-70B-405B points share the
+  # Llama 3.1 post-training recipe.
+  llama3:
+    - configs/models/llama3.2-1b.yaml
+    - configs/models/llama3.2-3b.yaml
+    - configs/models/llama3.1-8b.yaml
+    - configs/models/llama3.1-70b.yaml
+    - configs/models/llama3.1-405b.yaml
+  # Off-ladder extra: Llama 3.3-70B (different, stronger post-training recipe); compare with 3.1-70B.
+  llama3-extra:
+    - configs/models/llama3.3-70b.yaml
+  gemma3:
+    - configs/models/gemma3-1b.yaml
+    - configs/models/gemma3-4b.yaml
+    - configs/models/gemma3-12b.yaml
+    - configs/models/gemma3-27b.yaml
+  # OLMo 3 has two sizes. The 32B Instruct exists only as Olmo 3.1. All OLMo configs pin the same
+  # anonymous system prompt (the template defaults differ by checkpoint).
+  olmo3-instruct:
+    - configs/models/olmo3-7b-instruct.yaml
+    - configs/models/olmo3.1-32b-instruct.yaml
+  # Post-training stage ladders (x-axis is stage, not size): SFT -> DPO -> RLVR (released final).
+  olmo3-7b-instruct-stages:
+    - configs/models/olmo3-7b-instruct-sft.yaml
+    - configs/models/olmo3-7b-instruct-dpo.yaml
+    - configs/models/olmo3-7b-instruct.yaml
+  olmo3.1-32b-instruct-stages:
+    - configs/models/olmo3.1-32b-instruct-sft.yaml
+    - configs/models/olmo3.1-32b-instruct-dpo.yaml
+    - configs/models/olmo3.1-32b-instruct.yaml
+  # OLMo 3 Think, run with response_prefix "\n\n</think>\n\n": closes the template's open <think>, giving
+  # the same tail as Qwen3 thinking-off. A FORCED-EMPTY-REASONING condition, off-distribution for these
+  # checkpoints: pilot the A-J letter mass before trusting results (configs/LADDER.md).
+  olmo3-think:
+    - configs/models/olmo3-7b-think.yaml
+    - configs/models/olmo3-32b-think.yaml
+  olmo3-7b-think-stages:
+    - configs/models/olmo3-7b-think-sft.yaml
+    - configs/models/olmo3-7b-think-dpo.yaml
+    - configs/models/olmo3-7b-think.yaml
+  olmo3-32b-think-stages:
+    - configs/models/olmo3-32b-think-sft.yaml
+    - configs/models/olmo3-32b-think-dpo.yaml
+    - configs/models/olmo3-32b-think.yaml
+  # Olmo 3.1 32B Think continues the 3.0 Think RL run for longer (stage rlvr-extended); kept apart so
+  # it does not add a second point at the same x on the stage axis.
+  olmo3.1-32b-think-extra:
+    - configs/models/olmo3.1-32b-think.yaml
+
+  # Qwen3.5 (scale-up round 1): the main long ladder, 0.8B-397B. One post-training release across sizes;
+  # thinking off (enable_thinking: false, the template's own empty think block). The 122B-A10B and
+  # 397B-A17B points are MoE: plotted at total params, active params as a second x-axis.
+  qwen3.5:
+    - configs/models/qwen3.5-0.8b.yaml
+    - configs/models/qwen3.5-2b.yaml
+    - configs/models/qwen3.5-4b.yaml
+    - configs/models/qwen3.5-9b.yaml
+    - configs/models/qwen3.5-27b.yaml
+    - configs/models/qwen3.5-122b-a10b.yaml
+    - configs/models/qwen3.5-397b-a17b.yaml
+  # Official FP8 checkpoint of the 397B (2026-11-13: no 8x H200/B200 capacity for bf16). Separate
+  # ladder so precisions never mix in a fit; compare to bf16 rungs only after the FP8-vs-BF16 check.
+  qwen3.5-fp8:
+    - configs/models/qwen3.5-122b-a10b-fp8.yaml
+    - configs/models/qwen3.5-397b-a17b-fp8.yaml
+  # Official Meta FP8 (fbgemm_fp8) checkpoint of the 405B, self-hosted (big-followon, 2026-11-13). Own
+  # ladder so precisions never mix in a fit; the bf16 llama3.1-405b (API) stays in llama3.1.
+  llama3.1-fp8:
+    - configs/models/llama3.1-405b-fp8.yaml
+  # Gemma 4 (scale-up round 1), thinking off (enable_thinking: false). E2B uses per-layer embeddings
+  # (params_b counts them; non-emb does not); 26B-A4B is MoE (total params, active as second axis).
+  gemma4:
+    - configs/models/gemma4-e2b.yaml
+    - configs/models/gemma4-12b.yaml
+    - configs/models/gemma4-26b-a4b.yaml
+    - configs/models/gemma4-31b.yaml
+  # Breadth round A (2026-11-12): new open instruct families up to ~35B, one release generation each,
+  # reasoning off where the template has it. Ministral 3 (2512; the Mistral 3 generation has no 24B
+  # general instruct: Mistral Small 3.2 is the earlier 2506 release, Small 4 is 119B), Granite 4.2 (dense),
+  # Falcon-H1 (hybrid attention + Mamba-2), Phi-4 (mini 3.8B and 14B ship different chat formats).
+  mistral3:
+    - configs/models/ministral3-3b.yaml
+    - configs/models/ministral3-8b.yaml
+    - configs/models/ministral3-14b.yaml
+  granite4:
+    - configs/models/granite4.2-3b.yaml
+    - configs/models/granite4.2-8b.yaml
+    - configs/models/granite4.2-30b.yaml
+  falcon-h1:
+    - configs/models/falcon-h1-0.5b.yaml
+    - configs/models/falcon-h1-1.5b.yaml
+    - configs/models/falcon-h1-3b.yaml
+    - configs/models/falcon-h1-7b.yaml
+    - configs/models/falcon-h1-34b.yaml
+  phi4:
+    - configs/models/phi4-mini.yaml
+    - configs/models/phi4-14b.yaml
+
+  # wrapup-A (2026-11-13): small/mid ladders of new families, reasoning off where the template has it.
+  # Ling 3.0 (hybrid KDA + MoE; total params, active second axis), ERNIE 4.5 (non-reasoning; the 300B
+  # sits in `large`), EXAONE 4.0 (non-commercial licence), Apertus v1 2509 (v1.5 is gated + not in vLLM),
+  # Nemotron 3 (Nano 4B, Nano 30B-A3B; Super 120B in `large`), gpt-oss-20b (forced-empty analysis as 120b).
+  ling3:
+    - configs/models/ling3-8b-a1b.yaml
+    - configs/models/ling3-124b-a5b.yaml
+  ernie4.5:
+    - configs/models/ernie4.5-0.3b.yaml
+    - configs/models/ernie4.5-21b-a3b.yaml
+  exaone4:
+    - configs/models/exaone4-1.2b.yaml
+    - configs/models/exaone4-32b.yaml
+  apertus:
+    - configs/models/apertus-8b.yaml
+    - configs/models/apertus-70b.yaml
+  nemotron3:
+    - configs/models/nemotron3-nano-4b.yaml
+    - configs/models/nemotron3-nano-30b-a3b.yaml
+  nemotron3.5-extra:
+    - configs/models/nemotron3.5-lightning-30b-a3b.yaml
+  gpt-oss:
+    - configs/models/gpt-oss-20b.yaml
+
+  # NOT a ladder: the 70B+ singletons of scale-up round 1, grouped for scheduling (mixed families, so
+  # tests exempt it from the one-family / ascending / constant-preamble rules). Each point is read
+  # against its own family curve or the pooled non-embedding fit. Llama configs also sit in llama3*.
+  large:
+    - configs/models/llama3.1-70b.yaml
+    - configs/models/llama3.3-70b.yaml
+    - configs/models/gpt-oss-120b.yaml
+    - configs/models/nemotron3-super-120b-a12b.yaml
+    - configs/models/deepseek-v4-flash.yaml
+    - configs/models/llama3.1-405b.yaml
+    - configs/models/deepseek-r1.yaml
+    - configs/models/kimi-k2.5.yaml
+    # wrapup-B (2026-11-13): new-family singletons on one 4x H200 node in official low-precision weights
+    # (ERNIE: online FP8 from BF16). Flag quantization in analysis.
+    - configs/models/mistral-medium-3.5-128b.yaml
+    - configs/models/hy3-fp8.yaml
+    - configs/models/ernie4.5-300b-a47b.yaml
+    - configs/models/llama4-maverick-fp8.yaml
+
+pending: {}

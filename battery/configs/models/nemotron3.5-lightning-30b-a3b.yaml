@@ -1,0 +1,16 @@
+name: nemotron3.5-lightning-30b-a3b
+hf_id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+family: nemotron3.5
+params_b: 31.578
+non_embedding_params_b: 30.873
+active_params_b: 3.58
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 16
+vllm_kwargs:
+  max_num_seqs: 256
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'Nemotron 3.5 Lightning 30B-A3B (NemotronHForCausalLM). Next generation after Nemotron 3 (separate family key so it does not join the Nemotron 3 ladder); reasoning off via enable_thinking=false (''<think></think>''). params_b excludes the MTP head (1.3B); from safetensors (check_tokenizers).'

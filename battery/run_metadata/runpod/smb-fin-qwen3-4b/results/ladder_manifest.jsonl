@@ -1,0 +1,1 @@
+{"name": "qwen3-4b__vllm-bfloat16", "hf_id": "Qwen/Qwen3-4B", "family": "qwen3", "params_b": 4.022, "backend": "vllm", "dtype": "bfloat16", "quantization": null, "revision": "1cfa9a7208912126459214e8b04321603b3df60c", "tensor_parallel_size": 1, "max_model_len": 16384, "vllm": "0.33.0", "time": "2026-11-12T14:46:38"}

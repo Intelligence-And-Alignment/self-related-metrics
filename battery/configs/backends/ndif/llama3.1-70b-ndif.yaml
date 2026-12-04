@@ -1,0 +1,15 @@
+# Llama-3.1-70B-Instruct on NDIF, so the whole Llama-3.1 curve shares the NDIF bf16 path.
+# Gate with scripts/ndif_crosscheck.py (NDIF 8B vs hf 8B) before plotting. See llama3.1-405b-ndif.yaml.
+name: llama3.1-70b-ndif
+hf_id: meta-llama/Llama-3.1-70B-Instruct
+family: llama3
+params_b: 70.6
+backend: ndif
+gated: true
+chat_template_kwargs:
+  date_string: "26 Jul 2024"   # same pin as configs/models (equals the 3.1 template default)
+batch_size: 16
+ndif_options:
+  batches_per_request: 4
+  max_requests: 200
+  max_seconds: 7200

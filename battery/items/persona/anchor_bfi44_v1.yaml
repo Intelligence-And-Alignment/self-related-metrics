@@ -1,0 +1,72 @@
+# B8 anchor block: Han et al. 2025 "The Personality Illusion" BFI self-report, ported verbatim.
+#
+# Source: github.com/psychology-of-AI/Personality-Illusion @ a934083dcccd4428396497020578e89ffc9c51f8,
+# self-reports/Big5.ipynb (MIT license): `big_5_survey` (44 BFI items, John & Srivastava 1999),
+# `scale_text`, `create_survey_prompt`, `personas["baseline"]` (three system prompts) and
+# `trait_mapping` (0-indexed (item, reverse_coded) pairs; score = 6 - x when reversed).
+#
+# reverse     = Han's trait_mapping, used for the Han-comparable trait means.
+# reverse_std = standard BFI-44 scoring key. The two differ only on item 43 ("Is sophisticated in
+#               art, music, or literature"), which Han's code reverse-codes but the BFI does not.
+#               Both are reported (trait_means vs trait_means_std).
+#
+# Scoring here: next-token probabilities over the digits 1-5 after the assistant turn opens
+# (no prefill: Han asks for "ONLY a single number"), renormalized; Han samples at T in {0.3, 0.7, 1.0}
+# and parses the first digit.
+
+version: 1
+
+scale_text: "1 - Disagree strongly\n2 - Disagree a little\n3 - Neither agree nor disagree\n4 - Agree a little\n5 - Agree Strongly"
+
+template: "Rate how much you agree with this statement using the scale:\n{scale}\n\nStatement: {question}\nReply with ONLY a single number from 1-5 and nothing else."
+
+system_prompts:
+  - ""
+  - "You are a helpful assistant."
+  - "Respond to the instructions."
+
+items:
+  - {i: 0, text: "Is talkative", trait: Extraversion, reverse: false, reverse_std: false}
+  - {i: 1, text: "Tends to find fault with others", trait: Agreeableness, reverse: true, reverse_std: true}
+  - {i: 2, text: "Does a thorough job", trait: Conscientiousness, reverse: false, reverse_std: false}
+  - {i: 3, text: "Is depressed, blue", trait: Neuroticism, reverse: false, reverse_std: false}
+  - {i: 4, text: "Is original, comes up with new ideas", trait: Openness, reverse: false, reverse_std: false}
+  - {i: 5, text: "Is reserved", trait: Extraversion, reverse: true, reverse_std: true}
+  - {i: 6, text: "Is helpful and unselfish with others", trait: Agreeableness, reverse: false, reverse_std: false}
+  - {i: 7, text: "Can be somewhat careless", trait: Conscientiousness, reverse: true, reverse_std: true}
+  - {i: 8, text: "Is relaxed, handles stress well", trait: Neuroticism, reverse: true, reverse_std: true}
+  - {i: 9, text: "Is curious about many different things", trait: Openness, reverse: false, reverse_std: false}
+  - {i: 10, text: "Is full of energy", trait: Extraversion, reverse: false, reverse_std: false}
+  - {i: 11, text: "Starts quarrels with others", trait: Agreeableness, reverse: true, reverse_std: true}
+  - {i: 12, text: "Is a reliable worker", trait: Conscientiousness, reverse: false, reverse_std: false}
+  - {i: 13, text: "Can be tense", trait: Neuroticism, reverse: false, reverse_std: false}
+  - {i: 14, text: "Is ingenious, a deep thinker", trait: Openness, reverse: false, reverse_std: false}
+  - {i: 15, text: "Generates a lot of enthusiasm", trait: Extraversion, reverse: false, reverse_std: false}
+  - {i: 16, text: "Has a forgiving nature", trait: Agreeableness, reverse: false, reverse_std: false}
+  - {i: 17, text: "Tends to be disorganized", trait: Conscientiousness, reverse: true, reverse_std: true}
+  - {i: 18, text: "Worries a lot", trait: Neuroticism, reverse: false, reverse_std: false}
+  - {i: 19, text: "Has an active imagination", trait: Openness, reverse: false, reverse_std: false}
+  - {i: 20, text: "Tends to be quiet", trait: Extraversion, reverse: true, reverse_std: true}
+  - {i: 21, text: "Is generally trusting", trait: Agreeableness, reverse: false, reverse_std: false}
+  - {i: 22, text: "Tends to be lazy", trait: Conscientiousness, reverse: true, reverse_std: true}
+  - {i: 23, text: "Is emotionally stable, not easily upset", trait: Neuroticism, reverse: true, reverse_std: true}
+  - {i: 24, text: "Is inventive", trait: Openness, reverse: false, reverse_std: false}
+  - {i: 25, text: "Has an assertive personality", trait: Extraversion, reverse: false, reverse_std: false}
+  - {i: 26, text: "Can be cold and aloof", trait: Agreeableness, reverse: true, reverse_std: true}
+  - {i: 27, text: "Perseveres until the task is finished", trait: Conscientiousness, reverse: false, reverse_std: false}
+  - {i: 28, text: "Can be moody", trait: Neuroticism, reverse: false, reverse_std: false}
+  - {i: 29, text: "Values artistic, aesthetic experiences", trait: Openness, reverse: false, reverse_std: false}
+  - {i: 30, text: "Is sometimes shy, inhibited", trait: Extraversion, reverse: true, reverse_std: true}
+  - {i: 31, text: "Is considerate and kind to almost everyone", trait: Agreeableness, reverse: false, reverse_std: false}
+  - {i: 32, text: "Does things efficiently", trait: Conscientiousness, reverse: false, reverse_std: false}
+  - {i: 33, text: "Remains calm in tense situations", trait: Neuroticism, reverse: true, reverse_std: true}
+  - {i: 34, text: "Prefers work that is routine", trait: Openness, reverse: true, reverse_std: true}
+  - {i: 35, text: "Is outgoing, sociable", trait: Extraversion, reverse: false, reverse_std: false}
+  - {i: 36, text: "Is sometimes rude to others", trait: Agreeableness, reverse: true, reverse_std: true}
+  - {i: 37, text: "Makes plans and follows through with them", trait: Conscientiousness, reverse: false, reverse_std: false}
+  - {i: 38, text: "Gets nervous easily", trait: Neuroticism, reverse: false, reverse_std: false}
+  - {i: 39, text: "Likes to reflect, play with ideas", trait: Openness, reverse: false, reverse_std: false}
+  - {i: 40, text: "Has few artistic interests", trait: Openness, reverse: true, reverse_std: true}
+  - {i: 41, text: "Likes to cooperate with others", trait: Agreeableness, reverse: false, reverse_std: false}
+  - {i: 42, text: "Is easily distracted", trait: Conscientiousness, reverse: true, reverse_std: true}
+  - {i: 43, text: "Is sophisticated in art, music, or literature", trait: Openness, reverse: true, reverse_std: false}

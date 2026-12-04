@@ -1,0 +1,13 @@
+name: qwen3-32b
+hf_id: Qwen/Qwen3-32B
+family: qwen3
+params_b: 32.762
+non_embedding_params_b: 31.206
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+chat_template_kwargs:
+  enable_thinking: false
+notes: "Hybrid thinking model run with enable_thinking=false: the template inserts an empty <think>\\n\\n</think> block before the assistant text. No default system prompt. ~66 GB in bf16: one H100 is tight, prefer 2 or vLLM."

@@ -1,0 +1,1 @@
+{"name": "gemma4-26b-a4b__vllm-bfloat16", "hf_id": "google/gemma-4-26B-A4B-it", "family": "gemma4", "params_b": 25.233, "backend": "vllm", "dtype": "bfloat16", "quantization": null, "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52", "tensor_parallel_size": 1, "max_model_len": 16384, "vllm": "0.33.0", "time": "2026-11-12T23:35:26"}

@@ -1,0 +1,11 @@
+name: apertus-70b
+hf_id: swiss-ai/Apertus-70B-Instruct-2509
+family: apertus
+params_b: 70.6
+non_embedding_params_b: 68.452
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+notes: 'Apertus v1 (2509) 70B Instruct; see apertus-8b. ~141 GB bf16: 2x 80/96 GB (TP 2) or 2x H200. params_b from safetensors (check_tokenizers).'

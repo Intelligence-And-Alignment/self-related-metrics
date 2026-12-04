@@ -1,0 +1,13 @@
+name: llama3.1-8b
+hf_id: meta-llama/Llama-3.1-8B-Instruct
+family: llama3
+params_b: 8.03
+non_embedding_params_b: 6.98
+stage: instruct
+gated: true
+backend: hf
+dtype: bfloat16
+batch_size: 32
+chat_template_kwargs:
+  date_string: "26 Jul 2024"
+notes: "Template always injects a system block 'Cutting Knowledge Date: December 2023 / Today Date: <date_string>' even with no system prompt; date_string pinned to the Llama 3.1 template default so prompts do not change with the run date (3.2 templates otherwise use strftime_now)."

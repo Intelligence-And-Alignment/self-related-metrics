@@ -1,0 +1,24 @@
+name: ministral3-8b
+hf_id: mistralai/Ministral-3-8B-Instruct-2512-BF16
+family: mistral3
+params_b: 8.49
+non_embedding_params_b: 7.416
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 32
+system_prompt: "You are a helpful AI assistant."
+# The repo's tokenizer.json has a wrong pre-tokenizer regex (transformers warns; fix_mistral_regex fixes it).
+tokenizer_kwargs:
+  fix_mistral_regex: true
+# vLLM 0.33 refuses tokenizer_mode hf for this repo ("requires --tokenizer-mode mistral"). Prompts go in
+# as token ids from the HF tokenizer above, so vLLM's tokenizer only detokenizes generations.
+vllm_kwargs:
+  tokenizer_mode: mistral
+# eval_aware transcripts contain empty assistant turns (reasoning-only turns, text dropped); the
+# Ministral template raises on those, other families render them empty. Drop the raise so the turn
+# renders as an empty assistant message ('</s>'), as in every other family (2026-11-13, smb-bA-mid).
+chat_template_replace:
+  "{{- raise_exception('Assistant message must have a string or a list of chunks in content or a list of tool calls.') }}": "{#- empty assistant turn allowed (battery override) #}"
+notes: 'Ministral 3 Instruct (2512, Apache-2.0, not gated), the -BF16 repo (the plain -Instruct-2512 repo holds FP8 weights). Non-reasoning instruct variant (the -Reasoning-2512 repos are separate). system_prompt pinned to the shared anonymous OLMo prompt: with no system message the template injects a long default that names the checkpoint (You are Ministral-3-<size>-Instruct-2512, ... created by Mistral AI ... The current date is {today}) and so differs across sizes; the native default is an ablation condition only. Template emits <s> (BOS). Multimodal (Mistral3ForConditionalGeneration, text model ministral3): params_b is the language model only, excluding the Pixtral vision tower and projector.'

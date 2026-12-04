@@ -1,0 +1,14 @@
+name: kimi-k2.5
+hf_id: moonshotai/Kimi-K2.5
+family: kimi
+params_b: 1026.408
+non_embedding_params_b: 1024.059
+active_params_b: 32.862
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+chat_template_kwargs:
+  thinking: false
+notes: 'PENDING: the tokenizer is a tiktoken BPE (tiktoken.model). transformers 5.20 converts it natively (no remote code), but needs the `tiktoken` package, which llm_env lacks; installing it needs Eli''s OK, so the MCQ check has not run. Hybrid thinking model: chat_template_kwargs thinking=false makes the generation prompt end ''<|im_assistant|>assistant<|im_middle|><think></think>'', Moonshot''s instant (non-thinking) mode (on-distribution). KimiK25ForConditionalGeneration is native in transformers 5.20; vLLM''s Kimi recipes pass --trust-remote-code (add trust_remote_code: true to vllm_kwargs on a pod if needed). Multimodal: params_b excludes the 0.47B vision tower + projector. MoE: 384 experts, 8 per token; routed experts stored int4 pack-quantized (8 values per int32, counted unpacked; group scales not counted). 1.03T total, 32.9B active. NDIF COLD.'

@@ -1,0 +1,1 @@
+{"name": "mistral-medium-3.5-128b__vllm-bfloat16-fp8", "hf_id": "mistralai/Mistral-Medium-3.5-128B", "family": "mistral3", "params_b": 125.026, "backend": "vllm", "dtype": "bfloat16", "quantization": "fp8", "revision": "22b2b868a15677cfa6061277ed2f653d1349a9ab", "tensor_parallel_size": 4, "max_model_len": 16384, "vllm": "0.33.0", "time": "2026-11-14T04:13:57"}

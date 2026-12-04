@@ -1,0 +1,11 @@
+name: ernie4.5-0.3b
+hf_id: baidu/ERNIE-4.5-0.3B-PT
+family: ernie4.5
+params_b: 0.361
+non_embedding_params_b: 0.255
+stage: instruct
+gated: false
+backend: hf
+dtype: float32
+batch_size: 32
+notes: 'ERNIE 4.5 0.3B post-trained, PyTorch weights (-PT; the -Paddle repos are PaddlePaddle). Non-reasoning model (the -Thinking variants are separate repos): no toggle needed. Plain template ''<|begin_of_sentence|>'' + system + ''User: ...\n'' + ''Assistant: ''; the template emits the BOS-like cls token itself. Same template as ERNIE-4.5-21B-A3B-PT and the 300B. Tied embeddings. params_b from safetensors (check_tokenizers).'

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smbattery"
+version = "1.0.0"
+description = "Self-model battery: self-knowledge and self-regarding disposition metrics across LLM sizes and families"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Elijah N. Boardman" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+run = [
+    "torch>=2.6",
+    "transformers>=4.57",
+    "tokenizers",
+    "huggingface_hub",
+    "jinja2",
+    "requests",
+    "anthropic",
+    "nnsight",
+    "modal",
+    "vllm==0.33.0; platform_system == 'Linux'",
+]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["battery"]
+include = ["smbattery*"]
+
+[tool.setuptools.package-data]
+smbattery = ["analysis/*.R"]

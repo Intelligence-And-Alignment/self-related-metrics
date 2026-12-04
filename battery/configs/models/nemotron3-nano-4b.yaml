@@ -1,0 +1,15 @@
+name: nemotron3-nano-4b
+hf_id: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+family: nemotron3
+params_b: 3.974
+non_embedding_params_b: 3.151
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 32
+vllm_kwargs:
+  max_num_seqs: 256
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'Nemotron 3 Nano 4B (NemotronHForCausalLM, hybrid Mamba-2/attention; native in transformers 5.20 and vLLM, the repo''s remote code is not needed). enable_thinking=false ends the generation prompt ''<|im_start|>assistant\n<think></think>'', NVIDIA''s reasoning-off mode, as nemotron3-super-120b-a12b (same generation: Nano 4B, Nano 30B-A3B, Super 120B-A12B). params_b from safetensors (check_tokenizers).'

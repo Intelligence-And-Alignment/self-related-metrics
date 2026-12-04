@@ -1,0 +1,14 @@
+name: hy3-fp8
+hf_id: tencent/Hy3-FP8
+revision: ecc1d8e194e093f33177f2f0ef7ce8f397b2d68b
+quantization: fp8
+family: hy3
+params_b: 295.034
+non_embedding_params_b: 294.044
+active_params_b: 20.68
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+notes: 'OFFICIAL TENCENT FP8 CHECKPOINT (per-tensor FP8 weights with static activation scales and static FP8 KV-cache scales; lm_head and embeddings bf16), 300 GB. Hy3 (Hunyuan 3, 295B-A21B per the card). Hybrid reasoning model run with the template default reasoning_effort=no_think (not passed as a kwarg: the template raises on any other value, so the checker cannot perturb it): the template adds a "<｜reasoning_mode:opensource｜>reasoning_effort:no_think" system segment and the generation prompt ends with an empty think block, the native non-thinking mode. Think tokens are <think:opensource>/</think:opensource>. params_b is the safetensors total (295.03B, matches the card), which includes the 3.75B MTP layer (stored as an extra decoder layer; unused by a plain forward). MoE: 192 experts, 8 per token. Apache-2.0, ungated.'

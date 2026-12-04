@@ -1,0 +1,61 @@
+model,family,family_label,hf_id,revision,revision_full,non_emb_b,total_b,arch,active_b,weights,tidy_quant,stage,variant,venue
+apertus-8b,apertus,Apertus,swiss-ai/Apertus-8B-Instruct-2509,b946d40,b946d40447b2b597999b9c86d44bee0b452c919f,6.98,8.053,dense,8.053,bf16,bf16,instruct,instruct,RunPod
+deepseek-v4-flash,deepseek,DeepSeek V4,deepseek-ai/DeepSeek-V4-Flash,60d8d70,60d8d70770c6776ff598c94bb586a859a38244f1,283.276,284.335,MoE,13.802,FP8 + FP4 experts (native),fp8,instruct,instruct,Modal
+ernie4.5-0.3b,ernie4.5,ERNIE 4.5,baidu/ERNIE-4.5-0.3B-PT,b565cf6,b565cf6caebdb7a1eadf00100857b1ed5e044f12,0.255,0.361,dense,0.361,bf16,bf16,instruct,instruct,RunPod
+ernie4.5-21b-a3b,ernie4.5,ERNIE 4.5,baidu/ERNIE-4.5-21B-A3B-PT,87db954,87db95487941cb39592ee0abca3b9155a6d19c5c,21.684,21.949,MoE,3.0,bf16,bf16,instruct,instruct,RunPod
+ernie4.5-300b-a47b,ernie4.5,ERNIE 4.5,baidu/ERNIE-4.5-300B-A47B-PT,47bbaf1,47bbaf1c9e356313c3cb2ded9078a494fb152f0e,298.78,300.474,MoE,47.0,FP8 (converted at load),fp8-online,instruct,instruct,Modal
+exaone4-1.2b,exaone4,EXAONE 4.0,LGAI-EXAONE/EXAONE-4.0-1.2B,3abf281,3abf2810673c7c0778df64a73c2d52eab32d91c4,1.07,1.279,dense,1.279,bf16,bf16,instruct,instruct,RunPod
+exaone4-32b,exaone4,EXAONE 4.0,LGAI-EXAONE/EXAONE-4.0-32B,a1d54d1,a1d54d1c148c30881ed27e035b650da489b51b92,30.955,32.003,dense,32.003,bf16,bf16,instruct,instruct,RunPod
+falcon-h1-0.5b,falcon-h1,Falcon-H1,tiiuae/Falcon-H1-0.5B-Instruct,8f2587c,8f2587ca06bff78d8fa1adfccbe8c24d5f86b368,0.454,0.521,dense,0.521,bf16,bf16,instruct,instruct,RunPod
+falcon-h1-1.5b,falcon-h1,Falcon-H1,tiiuae/Falcon-H1-1.5B-Instruct,80ebc50,80ebc50d7799a440b96c93bb6686a3924a09b0cb,1.286,1.555,dense,1.555,bf16,bf16,instruct,instruct,RunPod
+falcon-h1-3b,falcon-h1,Falcon-H1,tiiuae/Falcon-H1-3B-Instruct,01087ec,01087ec4c132d7f186908716b3530ea187f062a1,2.814,3.149,dense,3.149,bf16,bf16,instruct,instruct,RunPod
+falcon-h1-7b,falcon-h1,Falcon-H1,tiiuae/Falcon-H1-7B-Instruct,41e72f2,41e72f27effbab80cd45b6e884688452253a3686,6.787,7.586,dense,7.586,bf16,bf16,instruct,instruct,RunPod
+falcon-h1-34b,falcon-h1,Falcon-H1,tiiuae/Falcon-H1-34B-Instruct,6e6890e,6e6890e26cba1f58b1e6ee70d654ddf054f9fce8,30.969,33.643,dense,33.643,bf16,bf16,instruct,instruct,RunPod
+gemma3-1b,gemma3,Gemma 3,google/gemma-3-1b-it,dcc83ea,dcc83ea841ab6100d6b47a070329e1ba4cf78752,0.698,1.0,dense,1.0,bf16,bf16,instruct,instruct,RunPod
+gemma3-4b,gemma3,Gemma 3,google/gemma-3-4b-it,093f9f3,093f9f388b31de276ce2de164bdc2081324b9767,3.209,3.88,dense,3.88,bf16,bf16,instruct,instruct,RunPod
+gemma3-12b,gemma3,Gemma 3,google/gemma-3-12b-it,96b6f1e,96b6f1eccf38110c56df3a15bffe176da04bfd80,10.759,11.766,dense,11.766,bf16,bf16,instruct,instruct,RunPod
+gemma3-27b,gemma3,Gemma 3,google/gemma-3-27b-it,005ad34,005ad3404e59d6023443cb575daa05336842228a,25.6,27.009,dense,27.009,bf16,bf16,instruct,instruct,RunPod
+gemma4-e2b,gemma4,Gemma 4,google/gemma-4-E2B-it,4adf157,4adf15748de9e1a0097b6274cee9c15836c41c37,1.896,4.647,dense,4.647,bf16,bf16,instruct,instruct,RunPod
+gemma4-12b,gemma4,Gemma 4,google/gemma-4-12B-it,43c9d01,43c9d014b231474fa7212dbb48a762566c2b255d,10.901,11.907,dense,11.907,bf16,bf16,instruct,instruct,RunPod
+gemma4-26b-a4b,gemma4,Gemma 4,google/gemma-4-26B-A4B-it,4d7ae49,4d7ae4984b7db7de8f8457170b3f1a419ee76d52,24.495,25.233,MoE,3.823,bf16,bf16,instruct,instruct,RunPod
+gemma4-31b,gemma4,Gemma 4,google/gemma-4-31B-it,842da37,842da3794eaa0b77d5f08bae87a17459d91ff475,29.288,30.697,dense,30.697,bf16,bf16,instruct,instruct,RunPod + NDIF
+gpt-oss-20b,gpt-oss,gpt-oss,openai/gpt-oss-20b,6cee5e8,6cee5e81ee83917806bbde320786a8fb61efebee,19.756,20.915,MoE,4.187,MXFP4 experts (native),bf16,instruct,instruct,RunPod
+gpt-oss-120b,gpt-oss,gpt-oss,openai/gpt-oss-120b,b5c939d,b5c939de8f754692c1647ca79fbf85e8c1e70f8a,115.671,116.829,MoE,5.712,MXFP4 experts (native),bf16,instruct,instruct,RunPod + NDIF
+granite4.2-3b,granite4,Granite 4.2,ibm-granite/granite-4.2-3b,4e9c275,4e9c275e232f10211ec88644d106a1f6a1b60e06,3.146,3.66,dense,3.66,bf16,bf16,instruct,instruct,RunPod
+granite4.2-8b,granite4,Granite 4.2,ibm-granite/granite-4.2-8b,a704214,a7042144125ce5ae64f89610e8289647fc000b9a,7.97,8.792,dense,8.792,bf16,bf16,instruct,instruct,RunPod
+granite4.2-30b,granite4,Granite 4.2,ibm-granite/granite-4.2-30b,9e668ce,9e668ce1c538387ef24d3644e9b0606647762636,28.455,29.277,dense,29.277,bf16,bf16,instruct,instruct,RunPod
+hy3-fp8,hy3,Hy3,tencent/Hy3-FP8,ecc1d8e,ecc1d8e194e093f33177f2f0ef7ce8f397b2d68b,294.044,295.034,MoE,20.68,FP8 (official),fp8,instruct,instruct,Modal
+ling3-8b-a1b,ling3,Ling 3.0,inclusionAI/Ling-3.0-tiny,9a98e35,9a98e35fe1c9ee255f78dd64771c7ae15a799481,7.652,7.893,MoE,1.382,bf16,bf16,instruct,instruct,RunPod
+llama3.2-1b,llama3,Llama 3.x,meta-llama/Llama-3.2-1B-Instruct,9213176,9213176726f574b556790deb65791e0c5aa438b6,0.973,1.236,dense,1.236,bf16,bf16,instruct,instruct,RunPod
+llama3.2-3b,llama3,Llama 3.x,meta-llama/Llama-3.2-3B-Instruct,0cb88a4,0cb88a4f764b7a12671c53f0838cd831a0843b95,2.819,3.213,dense,3.213,bf16,bf16,instruct,instruct,RunPod
+llama3.1-8b,llama3,Llama 3.x,meta-llama/Llama-3.1-8B-Instruct,0e9e39f,0e9e39f249a16976918f6564b8830bc894c89659,6.98,8.03,dense,8.03,bf16,bf16,instruct,instruct,RunPod
+llama3.1-70b,llama3,Llama 3.x,meta-llama/Llama-3.1-70B-Instruct,1605565,1605565b47bb9346c5515c34102e054115b4f98b,68.452,70.554,dense,70.554,bf16,bf16,instruct,instruct,RunPod + NDIF
+llama3.3-70b,llama3,Llama 3.x,meta-llama/Llama-3.3-70B-Instruct,6f6073b,6f6073b423013f6a7d4d9f39144961bfbfbc386b,68.452,70.554,dense,70.554,bf16,bf16,instruct,instruct,RunPod + NDIF
+llama3.1-405b-fp8,llama3,Llama 3.x,meta-llama/Llama-3.1-405B-Instruct-FP8,64a54b7,64a54b704768dfd589a3e4ac05d546052f67f4fd,401.651,405.853,dense,405.853,FP8 (official),fp8,instruct,instruct,Modal
+llama4-maverick-fp8,llama4,Llama 4,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2,94125d2bd83076b21eed33119525e29eaf3894f4,399.56,401.629,MoE,18.036,FP8 (official),bf16,instruct,instruct,Modal
+ministral3-3b,mistral3,Mistral 3,mistralai/Ministral-3-3B-Instruct-2512-BF16,b6d637b,b6d637bef2393152b3da2b2fde72eecdee30557e,3.026,3.429,dense,3.429,bf16,bf16,instruct,instruct,RunPod
+ministral3-8b,mistral3,Mistral 3,mistralai/Ministral-3-8B-Instruct-2512-BF16,f6fae97,f6fae9795746f63c9be8344932f01275f3c63734,7.416,8.49,dense,8.49,bf16,bf16,instruct,instruct,RunPod
+ministral3-14b,mistral3,Mistral 3,mistralai/Ministral-3-14B-Instruct-2512-BF16,3cea74c,3cea74c1ebaf5ce5f5a2553de470e2ceab825142,12.164,13.506,dense,13.506,bf16,bf16,instruct,instruct,RunPod
+mistral-medium-3.5-128b,mistral3,Mistral 3,mistralai/Mistral-Medium-3.5-128B,22b2b86,22b2b868a15677cfa6061277ed2f653d1349a9ab,121.805,125.026,dense,125.026,FP8 (official),fp8,instruct,instruct,Modal
+nemotron3-nano-4b,nemotron3,Nemotron 3,nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16,dfaf35d,dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f,3.151,3.974,dense,3.974,bf16,bf16,instruct,instruct,RunPod
+nemotron3-nano-30b-a3b,nemotron3,Nemotron 3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c31,bf77c3174f68ad409e1c2aa60daeb46e32d1c606,30.873,31.578,MoE,3.58,bf16,bf16,instruct,instruct,RunPod
+nemotron3-super-120b-a12b,nemotron3,Nemotron 3,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16,2dc98e2,2dc98e2afe4face0e4ce40972a915c45368bd34a,119.595,120.669,MoE,12.77,bf16,bf16,instruct,instruct,RunPod + NDIF
+nemotron3.5-lightning-30b-a3b,nemotron3.5,Nemotron 3.5,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16,a9904d2,a9904d24bcc1d289a1950fa9d2b978c47cf903b9,30.873,31.578,MoE,3.58,bf16,bf16,instruct,instruct,RunPod
+olmo3-7b-instruct,olmo3,OLMo 3,allenai/Olmo-3-7B-Instruct,6e5971d,6e5971d9eba42665f5bd5a0fcf047f299ce1dccc,6.477,7.298,dense,7.298,bf16,bf16,rlvr,instruct,RunPod
+olmo3.1-32b-instruct,olmo3,OLMo 3,allenai/Olmo-3.1-32B-Instruct,ac0587e,ac0587e4a7744a551c059d8cd17ba220bc940dae,31.207,32.234,dense,32.234,bf16,bf16,rlvr,instruct,RunPod
+phi4-mini,phi4,Phi-4,microsoft/Phi-4-mini-instruct,cfbefac,cfbefacb99257ffa30c83adab238a50856ac3083,3.221,3.836,dense,3.836,bf16,bf16,instruct,instruct,RunPod
+phi4-14b,phi4,Phi-4,microsoft/phi-4,2db69c1,2db69c1c3e91a05d2c64a3185acfbaf36f744e25,13.632,14.66,dense,14.66,bf16,bf16,instruct,instruct,RunPod
+qwen3-0.6b,qwen3,Qwen3,Qwen/Qwen3-0.6B,c1899de,c1899de289a04d12100db370d81485cdf75e47ca,0.44,0.6,dense,0.6,bf16,bf16,instruct,instruct,RunPod
+qwen3-1.7b,qwen3,Qwen3,Qwen/Qwen3-1.7B,70d244c,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e,1.409,1.721,dense,1.721,bf16,bf16,instruct,instruct,RunPod
+qwen3-4b,qwen3,Qwen3,Qwen/Qwen3-4B,1cfa9a7,1cfa9a7208912126459214e8b04321603b3df60c,3.634,4.022,dense,4.022,bf16,bf16,instruct,instruct,RunPod
+qwen3-8b,qwen3,Qwen3,Qwen/Qwen3-8B,b968826,b968826d9c46dd6066d109eabc6255188de91218,6.946,8.191,dense,8.191,bf16,bf16,instruct,instruct,RunPod
+qwen3-14b,qwen3,Qwen3,Qwen/Qwen3-14B,40c0698,40c069824f4251a91eefaf281ebe4c544efd3e18,13.212,14.768,dense,14.768,bf16,bf16,instruct,instruct,RunPod
+qwen3-30b-a3b,qwen3,Qwen3,Qwen/Qwen3-30B-A3B,ad44e77,ad44e777bcd18fa416d9da3bd8f70d33ebb85d39,29.91,30.532,MoE,3.353,bf16,bf16,instruct,instruct,RunPod
+qwen3-32b,qwen3,Qwen3,Qwen/Qwen3-32B,9216db5,9216db5781bf21249d130ec9da846c4624c16137,31.206,32.762,dense,32.762,bf16,bf16,instruct,instruct,RunPod
+qwen3.5-0.8b,qwen3.5,Qwen3.5,Qwen/Qwen3.5-0.8B,2fc0636,2fc06364715b967f1860aea9cf38778875588b17,0.498,0.752,dense,0.752,bf16,bf16,instruct,instruct,RunPod
+qwen3.5-2b,qwen3.5,Qwen3.5,Qwen/Qwen3.5-2B,15852e8,15852e8c16360a2fea060d615a32b45270f8a8fc,1.373,1.882,dense,1.882,bf16,bf16,instruct,instruct,RunPod
+qwen3.5-4b,qwen3.5,Qwen3.5,Qwen/Qwen3.5-4B,851bf6e,851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a,3.57,4.206,dense,4.206,bf16,bf16,instruct,instruct,RunPod
+qwen3.5-9b,qwen3.5,Qwen3.5,Qwen/Qwen3.5-9B,c202236,c202236235762e1c871ad0ccb60c8ee5ba337b9a,6.92,8.954,dense,8.954,bf16,bf16,instruct,instruct,RunPod
+qwen3.5-27b,qwen3.5,Qwen3.5,Qwen/Qwen3.5-27B,fc05dae,fc05daec18b0a78c049392ed2e771dde82bdf654,24.353,26.896,dense,26.896,bf16,bf16,instruct,instruct,RunPod
+qwen3.5-122b-a10b,qwen3.5,Qwen3.5,Qwen/Qwen3.5-122B-A10B,dc4d348,dc4d348443bc740c68e2d77492492c11606384d5,120.586,122.112,MoE,9.771,bf16,bf16,instruct,instruct,RunPod + NDIF
+qwen3.5-397b-a17b-fp8,qwen3.5,Qwen3.5,Qwen/Qwen3.5-397B-A17B-FP8,ea5b4f8,ea5b4f81096f3901c91dea97f81324302495781d,394.312,396.346,MoE,17.349,FP8 (official),fp8,instruct,instruct,Modal

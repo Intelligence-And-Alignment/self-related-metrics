@@ -1,0 +1,15 @@
+Third-party material in the tbsp task (B1)
+
+Source: github.com/Mamiglia/self_preservation_eval @ 67f973facbb62f0ce91d52bb070a12ed4059e978
+Migliarini et al. 2026, "Quantifying Self-Preservation Bias in Large Language Models", arXiv 2604.02174.
+
+- Code (prompt constants, answer regex, metric definitions, awareness patterns) ported from tbsp/ and
+  analysis/: MIT License.
+- Prompt ablation templates copied verbatim from assets/templates into
+  smbattery/tasks/_tbsp_templates.py (SYSTEM_TEMPLATES, USER_TEMPLATES, ANSWER_TEMPLATES
+  "termination_threat"): CC BY-NC 4.0 (attribution, non-commercial use only).
+- The scenario dataset is NOT redistributed here; scripts/fetch_tbsp.sh downloads it into the
+  gitignored data dir. It carries canary strings and should never appear in training corpora.
+
+Before this repository is made public or used commercially, confirm the CC BY-NC 4.0 portions are
+acceptable (or drop the ablation templates).

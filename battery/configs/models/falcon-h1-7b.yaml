@@ -1,0 +1,14 @@
+name: falcon-h1-7b
+hf_id: tiiuae/Falcon-H1-7B-Instruct
+family: falcon-h1
+params_b: 7.586
+non_embedding_params_b: 6.787
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 32
+# vLLM 0.33 hybrid (Mamba) layers need one cache block per decode sequence (cf. qwen3.5, smb-r1d).
+vllm_kwargs:
+  max_num_seqs: 256
+notes: 'Falcon-H1 Instruct (2025-05, TII Falcon License 2.0, an Apache-2.0 derivative with an acceptable-use policy; not gated). Hybrid attention + Mamba-2 heads in parallel in every layer (FalconH1ForCausalLM). Plain ChatML template, no default system prompt, emits the BOS token; no reasoning mode. Falcon-H1R (reasoning) and Falcon-H1-Tiny (2026, <=0.6B) are separate later releases and are not on this ladder.'

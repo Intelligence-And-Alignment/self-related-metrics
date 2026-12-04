@@ -1,0 +1,11 @@
+name: apertus-8b
+hf_id: swiss-ai/Apertus-8B-Instruct-2509
+family: apertus
+params_b: 8.053
+non_embedding_params_b: 6.98
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 16
+notes: 'Apertus v1 (2509) 8B Instruct (ApertusForCausalLM, in vLLM). Chosen over Apertus v1.5 8B/70B, which are auto-gated (our token has no access, 2026-11-13) and a VLM architecture not in vLLM main. The template writes ''disabled'' into its deliberation slot unless enable_thinking is set, so the default is the non-reasoning mode. Fully open data. Same template as the 70B. params_b from safetensors (check_tokenizers).'

@@ -1,0 +1,14 @@
+name: gemma4-26b-a4b
+hf_id: google/gemma-4-26B-A4B-it
+family: gemma4
+params_b: 25.233
+non_embedding_params_b: 24.495
+active_params_b: 3.823
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'Gemma 4 instruction-tuned checkpoint, Apache-2.0, not gated (no license click needed; checked with the project token 2026-11-12). Run with enable_thinking=false (also the template default). The generation prompt ends ''<|turn>model\n<|channel>thought\n<channel|>'' (an empty, closed thought channel: the template''s own thinking-off form). The template has a real system turn (''<|turn>system''), unlike Gemma 3; no system prompt is used. Template emits <bos>. Multimodal (Gemma4ForConditionalGeneration): params_b excludes the 0.573B vision/audio encoders. Use bf16 (Gemma overflows in fp16). MoE: 128 experts, 8 per token, plus a dense MLP in every layer.'

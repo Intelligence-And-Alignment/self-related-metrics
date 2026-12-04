@@ -1,0 +1,12 @@
+name: phi4-14b
+hf_id: microsoft/phi-4
+family: phi4
+params_b: 14.66
+non_embedding_params_b: 13.632
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 16
+identity_aliases: ["phi", "microsoft", "copilot"]
+notes: 'Phi-4 generation (MIT, not gated), no reasoning mode (the Phi-4-*-reasoning checkpoints are separate). The two sizes ship different chat formats: Phi-4-mini-instruct uses <|user|>...<|end|><|assistant|>, phi-4 (14B) uses <|im_start|>user<|im_sep|>...<|im_end|><|im_start|>assistant<|im_sep|>. Neither injects a system prompt or BOS, so the context before the user text is empty in both (only the role markup differs).'

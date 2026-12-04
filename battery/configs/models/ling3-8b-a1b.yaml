@@ -1,0 +1,22 @@
+name: ling3-8b-a1b
+hf_id: inclusionAI/Ling-3.0-tiny
+family: ling3
+params_b: 7.893
+non_embedding_params_b: 7.652
+active_params_b: 1.382
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 16
+# transformers 5.20's native BailingMoeV3 config is a strict dataclass and rejects the repo's int
+# kda_lower_bound (-5): load the tokenizer without the model config (tokenizer.json, generic fast backend).
+tokenizer_kwargs:
+  tokenizer_type: glm
+chat_template_kwargs:
+  enable_thinking: false
+# Hybrid linear attention (KDA): Mamba-style state cache per sequence, as Qwen3.5 / Nemotron-H.
+vllm_kwargs:
+  max_num_seqs: 256
+  trust_remote_code: true
+notes: 'Ling 3.0 tiny, 7.9B total, 1.38B active (BailingMoeV3ForCausalLM, hybrid KDA linear attention + MoE; repo ships remote code, vLLM has the arch). Reasoning toggle in the Bailing V3 template: enable_thinking=false writes ''detailed thinking off'' into the system turn and ends the generation prompt ''<role>ASSISTANT</role>\n<think></think>'', the documented non-thinking mode (on-distribution). The template always emits a SYSTEM turn (''detailed thinking off'' alone when no system prompt is given). Same template as Ling-3.0-flash (indentation only). params_b from safetensors (check_tokenizers).'

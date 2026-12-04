@@ -1,0 +1,24 @@
+name: mistral-medium-3.5-128b
+hf_id: mistralai/Mistral-Medium-3.5-128B
+revision: 22b2b868a15677cfa6061277ed2f653d1349a9ab
+quantization: fp8
+family: mistral3
+params_b: 125.026
+non_embedding_params_b: 121.805
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+system_prompt: "You are a helpful AI assistant."
+tokenizer_kwargs:
+  fix_mistral_regex: true
+vllm_kwargs:
+  tokenizer_mode: mistral
+  limit_mm_per_prompt:
+    image: 0
+# eval_aware transcripts contain empty assistant turns; the template raises on those (as Ministral 3). Drop
+# the raise so the turn renders empty, as in every other family (wbc3 hot-fix, 2026-11-14).
+chat_template_replace:
+  "{{- raise_exception('Assistant message must have a string or a list of chunks in content or a list of tool calls.') }}": "{#- empty assistant turn allowed (battery override) #}"
+notes: 'OFFICIAL MISTRAL FP8 CHECKPOINT (the repo''s only weights; per-tensor FP8, static activation scales; vision tower, projector, lm_head bf16), ~134 GB HF format (the consolidated/ Mistral-format copy is skipped at download). Mistral Medium 3.5, 128B dense. Hybrid reasoning, run with the template default reasoning_effort=none (not passed as a kwarg: the template raises on other values). system_prompt pinned to the shared anonymous prompt as for Ministral 3 (the native default names the model). params_b is the language model only (vision tower 2.68B excluded).'

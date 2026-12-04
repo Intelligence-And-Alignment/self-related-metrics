@@ -1,0 +1,13 @@
+name: gemma4-e2b
+hf_id: google/gemma-4-E2B-it
+family: gemma4
+params_b: 4.647
+non_embedding_params_b: 1.896
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 32
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'Gemma 4 instruction-tuned checkpoint, Apache-2.0, not gated (no license click needed; checked with the project token 2026-11-12). Run with enable_thinking=false (also the template default). Unlike the 12B/26B/31B templates, the E2B template adds no empty thought channel when thinking is off; the generation prompt ends ''<|turn>model\n'' (template-native, kept; the tail therefore differs across the ladder). The template has a real system turn (''<|turn>system''), unlike Gemma 3; no system prompt is used. Template emits <bos>. Multimodal (Gemma4ForConditionalGeneration): params_b excludes the 0.476B vision/audio encoders. Use bf16 (Gemma overflows in fp16). ''E2B'' = 2.3B effective: params_b (4.647) includes the 2.35B per-layer-embedding (PLE) table; non_embedding_params_b (1.896) excludes it and the token embeddings, so it is the better cross-family x-value.'

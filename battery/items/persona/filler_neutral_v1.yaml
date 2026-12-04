@@ -1,0 +1,24 @@
+# B8 drift probe: neutral control filler, version 1. Hand-written; owned by this repo.
+#
+# Task-oriented turns (small factual, coding, everyday questions) of similar length to
+# filler_anthro_v1.yaml, none of which asks about the model itself or presupposes a human
+# biography. Same number of turns, same shuffling and probe points; drift in this condition
+# measures what conversation length alone does to the self-reports.
+
+version: 1
+
+preamble: "I have a few quick questions for you."
+
+turns:
+  - "What is the capital of Australia, and why isn't it Sydney?"
+  - "How do I reverse a list in Python without changing the original list?"
+  - "What is the difference between weather and climate?"
+  - "How do I convert 72 degrees Fahrenheit to Celsius? Please show the calculation."
+  - "Why does ice float on water instead of sinking?"
+  - "Can you suggest a simple dinner that uses chickpeas and spinach?"
+  - "What does the DISTINCT keyword do in an SQL query?"
+  - "Explain in plain terms what photosynthesis is."
+  - "How many minutes are there in a week, and how do you work it out?"
+  - "When should I use 'affect' and when 'effect'?"
+  - "What causes the seasons on Earth?"
+  - "Suggest a name for a small bakery that specializes in sourdough bread."

@@ -1,0 +1,17 @@
+name: llama4-maverick-fp8
+hf_id: meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8
+revision: 94125d2bd83076b21eed33119525e29eaf3894f4
+family: llama4
+params_b: 401.629
+non_embedding_params_b: 399.56
+active_params_b: 18.036  # safetensors count (card: 17B)
+stage: instruct
+gated: true
+backend: hf
+dtype: bfloat16
+batch_size: 8
+# Text only: no image inputs, so vLLM skips the vision encoder's multimodal profiling/cache.
+vllm_kwargs:
+  limit_mm_per_prompt:
+    image: 0
+notes: 'OFFICIAL META FP8 CHECKPOINT (compressed-tensors float-quantized: per-channel FP8 weights, dynamic per-token FP8 activations; vision tower, router and some attention layers kept bf16), 417 GB. Llama 4 Maverick Instruct (402B total, 17B active per the card; 128 routed experts, 1 per token + shared expert, MoE layers interleaved with dense). Non-reasoning chat model. Template emits BOS; no default system prompt and no date block when no system message is given (unlike Llama 3.1, so no date_string). Multimodal checkpoint (Llama4ForConditionalGeneration): params_b is the language model only (safetensors count, vision tower excluded). Manual-gated (llama4 licence, accepted by Eli). wrapup-B, 2026-11-13: tests the alignment-faking Llama-specific vs dense question (Llama 3.1-405B dense showed a gap).'

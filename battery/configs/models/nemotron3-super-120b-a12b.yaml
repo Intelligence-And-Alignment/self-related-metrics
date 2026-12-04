@@ -1,0 +1,18 @@
+name: nemotron3-super-120b-a12b
+hf_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+family: nemotron3
+params_b: 120.669
+non_embedding_params_b: 119.595
+active_params_b: 12.77
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+# Hybrid linear-attention/Mamba: vLLM's default max_num_seqs can exceed the Mamba cache blocks
+# (qwen3.5-27b failed at 1024, 2026-11-12 smb-r1d); 256 as for the small Qwen3.5 rungs. Pods only.
+vllm_kwargs:
+  max_num_seqs: 256
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'Hybrid Mamba-2 / LatentMoE / attention model (NemotronHForCausalLM; native in transformers 5.20, NDIF deploys it with trust_remote_code=False; the repo''s modeling_nemotron_h.py is not needed). Reasoning toggle in the template: enable_thinking=false (default true) makes the generation prompt end ''<|im_start|>assistant\n<think></think>'', NVIDIA''s documented reasoning-off mode (on-distribution). The template always emits an empty system turn (''<|im_start|>system\n<|im_end|>''); no system prompt is used. No BOS in the rendered prompt. MoE: 512 experts, 22 per token. params_b excludes the MTP head (2.9B). ~241 GB bf16: 4xH100/2xH200 or NDIF (HOT).'

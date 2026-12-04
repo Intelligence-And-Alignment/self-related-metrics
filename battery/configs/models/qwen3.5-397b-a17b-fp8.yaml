@@ -1,0 +1,20 @@
+name: qwen3.5-397b-a17b-fp8
+hf_id: Qwen/Qwen3.5-397B-A17B-FP8
+revision: ea5b4f81096f3901c91dea97f81324302495781d
+quantization: fp8
+family: qwen3.5
+params_b: 396.346
+non_embedding_params_b: 394.312
+active_params_b: 17.349
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+# Hybrid linear-attention/Mamba: vLLM's default max_num_seqs can exceed the Mamba cache blocks
+# (same as qwen3.5-122b-a10b, which ran cleanly at 256 on 2x H200).
+vllm_kwargs:
+  max_num_seqs: 256
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'OFFICIAL FP8 CHECKPOINT (Qwen block-wise fp8, 128x128 weight blocks, dynamic activations; lm_head, embeddings, linear-attn conv/in_proj_a/b and router gates kept bf16), ~406 GB: run on 4x B200 (RunPod, scripts/pod_big.py) on 2026-11-13 because no 8x H200/B200 bf16 capacity was available. Flag quantization in analysis; not yet calibrated against bf16. Otherwise identical protocol to qwen3.5-397b-a17b. Qwen3.5 post-trained (chat) checkpoint; the -Base repos are the pretrained ones. Hybrid thinking model run with enable_thinking=false: the template appends the empty ''<think>\n\n</think>\n\n'' block (same tail as Qwen3), the model''s native non-thinking mode (on-distribution). No default system prompt, no BOS. Multimodal checkpoint (Qwen3_5ForConditionalGeneration, hybrid Gated-DeltaNet linear attention + full attention): params_b is the language model only, excluding the vision tower (0.456B) and the MTP speculative-decoding head (6.596B), both unused by a text forward. Text-only multimodal loading under AutoModelForCausalLM is not yet verified (vLLM handles it). MoE: 512 experts, 10 routed + 1 shared per token. ~793 GB bf16: 8xH200/B200 or NDIF (COLD).'

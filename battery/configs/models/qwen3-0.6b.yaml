@@ -1,0 +1,13 @@
+name: qwen3-0.6b
+hf_id: Qwen/Qwen3-0.6B
+family: qwen3
+params_b: 0.6
+non_embedding_params_b: 0.44
+backend: hf
+dtype: float32   # small enough; avoids fp16 overflow risk on the 2080
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false
+stage: instruct
+gated: false
+notes: "Hybrid thinking model run with enable_thinking=false: the template inserts an empty <think>\\n\\n</think> block before the assistant text. No default system prompt. params_b is the nominal 0.6; the safetensors count with the tied lm_head counted once is 0.596B (configs/LADDER.md)."

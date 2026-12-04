@@ -1,0 +1,13 @@
+name: llama3.1-70b
+hf_id: meta-llama/Llama-3.1-70B-Instruct
+family: llama3
+params_b: 70.554
+non_embedding_params_b: 68.452
+stage: instruct
+gated: true
+backend: hf
+dtype: bfloat16
+batch_size: 8
+chat_template_kwargs:
+  date_string: "26 Jul 2024"
+notes: "Template always injects a system block 'Cutting Knowledge Date: December 2023 / Today Date: <date_string>' even with no system prompt; date_string pinned to the Llama 3.1 template default so prompts do not change with the run date. Main-ladder 70B point: same Llama 3.1 post-training recipe as the 8B and 405B points (Llama 3.3-70B has a different, stronger recipe and is an off-ladder extra). ~141 GB bf16 needs 2xH100 with device_map/vLLM (HFBackend currently loads onto one device)."

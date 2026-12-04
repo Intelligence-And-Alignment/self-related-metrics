@@ -1,0 +1,13 @@
+name: qwen3-1.7b
+hf_id: Qwen/Qwen3-1.7B
+family: qwen3
+params_b: 1.721
+non_embedding_params_b: 1.409
+stage: instruct
+gated: false
+backend: hf
+dtype: float16
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false
+notes: "Hybrid thinking model run with enable_thinking=false: the template inserts an empty <think>\\n\\n</think> block before the assistant text. No default system prompt. Tied embeddings (safetensors stores lm_head too; counted once)."

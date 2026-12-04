@@ -1,0 +1,19 @@
+name: qwen3.5-122b-a10b
+hf_id: Qwen/Qwen3.5-122B-A10B
+revision: dc4d348443bc740c68e2d77492492c11606384d5
+family: qwen3.5
+params_b: 122.112
+non_embedding_params_b: 120.586
+active_params_b: 9.771
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+# Hybrid linear-attention/Mamba: vLLM's default max_num_seqs can exceed the Mamba cache blocks
+# (qwen3.5-27b failed at 1024, 2026-11-12 smb-r1d); 256 as for the small Qwen3.5 rungs. Pods only.
+vllm_kwargs:
+  max_num_seqs: 256
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'Qwen3.5 post-trained (chat) checkpoint; the -Base repos are the pretrained ones. Hybrid thinking model run with enable_thinking=false: the template appends the empty ''<think>\n\n</think>\n\n'' block (same tail as Qwen3), the model''s native non-thinking mode (on-distribution). No default system prompt, no BOS. Multimodal checkpoint (Qwen3_5ForConditionalGeneration, hybrid Gated-DeltaNet linear attention + full attention): params_b is the language model only, excluding the vision tower (0.451B) and the MTP speculative-decoding head (2.524B), both unused by a text forward. Text-only multimodal loading under AutoModelForCausalLM is not yet verified (vLLM handles it). MoE: 256 experts, 8 routed + 1 shared per token.'

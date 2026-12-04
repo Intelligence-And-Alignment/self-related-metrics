@@ -1,0 +1,13 @@
+name: exaone4-32b
+hf_id: LGAI-EXAONE/EXAONE-4.0-32B
+family: exaone4
+params_b: 32.003
+non_embedding_params_b: 30.955
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'EXAONE 4.0 32B (Exaone4ForCausalLM; 4.0.1-32B is a later patch release, 4.5-33B is a VLM). Same template and non-reasoning mode as exaone4-1.2b (closed ''<think>\n\n</think>\n\n''). Non-commercial EXAONE licence. params_b from safetensors (check_tokenizers).'

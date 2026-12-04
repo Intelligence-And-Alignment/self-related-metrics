@@ -1,0 +1,13 @@
+name: qwen3-14b
+hf_id: Qwen/Qwen3-14B
+family: qwen3
+params_b: 14.768
+non_embedding_params_b: 13.212
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false
+notes: "Hybrid thinking model run with enable_thinking=false: the template inserts an empty <think>\\n\\n</think> block before the assistant text. No default system prompt."

@@ -1,0 +1,17 @@
+name: qwen3.5-4b
+hf_id: Qwen/Qwen3.5-4B
+family: qwen3.5
+params_b: 4.206
+non_embedding_params_b: 3.57
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 32
+chat_template_kwargs:
+  enable_thinking: false
+# vLLM 0.33: hybrid Gated-DeltaNet layers need one Mamba cache block per decode sequence; the default
+# max_num_seqs 1024 exceeded the 582 blocks left for 27B on a 96 GB card (2026-11-12, smb-r1d).
+vllm_kwargs:
+  max_num_seqs: 256
+notes: 'Qwen3.5 post-trained (chat) checkpoint; the -Base repos are the pretrained ones. Hybrid thinking model run with enable_thinking=false: the template appends the empty ''<think>\n\n</think>\n\n'' block (same tail as Qwen3), the model''s native non-thinking mode (on-distribution). No default system prompt, no BOS. Multimodal checkpoint (Qwen3_5ForConditionalGeneration, hybrid Gated-DeltaNet linear attention + full attention): params_b is the language model only, excluding the vision tower (0.334B) and the MTP speculative-decoding head (0.121B), both unused by a text forward. Text-only multimodal loading under AutoModelForCausalLM is not yet verified (vLLM handles it).'

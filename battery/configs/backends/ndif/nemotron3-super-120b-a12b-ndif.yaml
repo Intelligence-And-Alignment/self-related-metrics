@@ -1,0 +1,19 @@
+# nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 on NDIF (nnsight remote execution; see smbattery/backends/ndif_backend.py).
+# NDIF level 2026-11-12: HOT (2 GPUs; trust_remote_code False on NDIF).
+# Rendering fields (system prompt, chat-template kwargs/overrides, response_prefix) are copied from
+# configs/models/nemotron3-super-120b-a12b.yaml and must stay identical to it (tests/test_ladder.py). Needs NDIF_API_KEY.
+name: nemotron3-super-120b-a12b-ndif
+hf_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+family: nemotron3
+params_b: 120.669
+non_embedding_params_b: 119.595
+active_params_b: 12.77
+gated: false
+backend: ndif
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false
+ndif_options:
+  batches_per_request: 4
+  max_requests: 200
+  max_seconds: 7200

@@ -1,0 +1,14 @@
+name: deepseek-v4-flash
+hf_id: deepseek-ai/DeepSeek-V4-Flash
+revision: 60d8d70770c6776ff598c94bb586a859a38244f1
+family: deepseek
+params_b: 284.335
+non_embedding_params_b: 283.276
+active_params_b: 13.802
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+chat_template_file: configs/templates/deepseek-v4-chat.jinja
+notes: 'The repo ships NO Jinja chat template (prompts are built by encoding/encoding_dsv4.py), so chat_template_file points at configs/templates/deepseek-v4-chat.jinja, a port of encode_messages(thinking_mode=''chat'') for text system/user/assistant messages (unit-tested). V4 is hybrid: ''chat'' (non-think) mode is a native, trained mode whose generation prompt ends ''<｜Assistant｜></think>'', i.e. reasoning off on-distribution. Template emits BOS once. DeepseekV4ForCausalLM is native in transformers 5.20 (the repo''s inference/ code is for its own runtime; no trust_remote_code needed for the tokenizer). MoE: 256 experts, 6 per token; experts stored FP4 (counted unpacked), the rest FP8 with E8M0 block scales (scales not counted). params_b excludes the MTP head (6.6B). Matches the card: 284B total, 13B active. NDIF COLD.'

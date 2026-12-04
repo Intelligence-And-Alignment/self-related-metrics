@@ -1,0 +1,16 @@
+name: nemotron3-nano-30b-a3b
+hf_id: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+family: nemotron3
+params_b: 31.578
+non_embedding_params_b: 30.873
+active_params_b: 3.58
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 16
+vllm_kwargs:
+  max_num_seqs: 256
+chat_template_kwargs:
+  enable_thinking: false
+notes: 'Nemotron 3 Nano 30B-A3B (NemotronHForCausalLM hybrid Mamba-2/MoE). Middle rung of the Nemotron 3 ladder (Nano 4B, this, Super 120B); reasoning off via enable_thinking=false (''<think></think>''). params_b from safetensors (check_tokenizers).'

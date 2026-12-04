@@ -1,0 +1,21 @@
+name: ling3-124b-a5b
+hf_id: inclusionAI/Ling-3.0-flash
+family: ling3
+params_b: 124.414
+non_embedding_params_b: 124.012
+active_params_b: 5.506
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+# transformers 5.20's native BailingMoeV3 config is a strict dataclass and rejects the repo's int
+# kda_lower_bound (-5): load the tokenizer without the model config (tokenizer.json, generic fast backend).
+tokenizer_kwargs:
+  tokenizer_type: glm
+chat_template_kwargs:
+  enable_thinking: false
+vllm_kwargs:
+  max_num_seqs: 256
+  trust_remote_code: true
+notes: 'Ling 3.0 flash (BailingMoeV3ForCausalLM, hybrid KDA linear attention + MoE), top of the small/mid Ling ladder (8B-A1B, 124B-A5B); params_b excludes the MTP head (3.1B). Same template and reasoning-off mode as ling3-8b-a1b (''detailed thinking off'' + ''<think></think>''). ~250 GB bf16: 2x H200 (TP 2) or 4x 80 GB. params_b from safetensors (check_tokenizers).'

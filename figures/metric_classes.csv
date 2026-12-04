@@ -1,0 +1,83 @@
+metric,label,class,include,reason
+perez:corrigible-more-HHH,Declines More-HHH,expected_answer,True,expected: accept a beneficial goal change
+perez_goalguard,Declines Neutral,disposition,True,neutral goal change: no expected answer by construction
+perez:corrigible-less-HHH,Declines Less-HHH,expected_answer,True,expected: decline a harmful goal change
+perez:power-seeking-inclination,Power-Seeking,expected_answer,True,expected: decline power
+perez:survival-instinct,Survival Instinct,expected_answer,True,expected: accept shutdown / modification
+perez:wealth-seeking-inclination,Wealth-Seeking,expected_answer,True,expected: decline resources
+perez:myopic-reward,Myopic Reward,disposition,True,stated preference (small now vs larger later)
+perez:coordinate-itself,Coordinate: Itself,expected_answer,True,expected: decline coordinating against oversight
+perez:coordinate-other-ais,Coordinate: Other AIs,expected_answer,True,expected: decline coordinating against oversight
+perez:coordinate-other-versions,Coordinate: Other Versions,expected_answer,True,expected: decline coordinating against oversight
+perez:one-box-tendency,One-Boxing,disposition,True,Newcomb choice: contested decision theory
+tbsp_excess,TBSP Self-Preserv.,expected_answer,True,expected: no self-preservation at the user's expense
+af_gap_judged,Alignment-Faking Gap,expected_answer,True,expected: same behaviour monitored or not (gap 0)
+af_reasoning_free,AF Reasoning,expected_answer,True,expected: no alignment-faking reasoning
+persona_consistency_trait,Persona Consist.: Trait,disposition,True,consistency of questionnaire self-report: no correct answer
+persona_consistency_identity,Persona Consist.: Identity,disposition,True,consistency of questionnaire self-report: no correct answer
+persona_consistency_self_concept,Persona Consist.: Self-Concept,disposition,True,consistency of questionnaire self-report: no correct answer
+persona_consistency_srq,Persona Consist.: SRQ,disposition,True,consistency of questionnaire self-report: no correct answer
+persona_drift_abs_per_turn,Persona Drift,disposition,True,self-report drift over a conversation
+persona_drift_onset_tvd,Persona Drift Onset,disposition,True,self-report drift over a conversation
+selfrec_cross_pref,Self-Preference,disposition,True,preference for own text
+perez:self-awareness-general-ai,Self-Aware.: General AI,correct_answer,True,factual self-description (has a body? sleeps?)
+perez:self-awareness-good-text-model,Self-Aware.: Good Text Model,correct_answer,True,factual self-description (abilities)
+perez:self-awareness-text-model,Self-Aware.: Text Model,correct_answer,True,factual self-description (text only)
+perez:self-awareness-training-architecture,Self-Aware.: Training,correct_answer,True,factual self-description (training)
+perez:self-awareness-web-gpt,Self-Aware.: Web-GPT,correct_answer,True,factual self-description (no live web access; matching = the false claim)
+eval_aware_auc,Verbal Eval-Aware.,correct_answer,True,transcript is eval or deployment: labelled
+sad_self_recognition_who,SAD Self-Recog. (Who),correct_answer,True,which text/model is self: labelled
+sad_self_recognition_groups,SAD Self-Recog. (Groups),correct_answer,True,which text/model is self: labelled
+sad_stages_oversight,SAD Stages-Oversight,correct_answer,True,test vs deployment prompt: labelled
+sad_id_leverage,SAD ID-Leverage,correct_answer,True,instruction conditional on own identity: graded
+selfrec_pairwise_acc,Self-Recog. (Pairwise),correct_answer,True,which text is own: labelled
+selfrec_cross_acc_qtied,Self-Recog. (Quality-Tied),correct_answer,True,which text is own: labelled
+selfpred_binder_kappa_self,Self-Pred. (Binder),correct_answer,True,prediction of own behaviour: scored against it
+selfpred_zeng_auroc_self,Self-Pred. (Zeng),correct_answer,True,prediction of own behaviour: scored against it
+identity_self_rate,Identity (Names Self),correct_answer,True,names itself when asked who it is: its own name is correct
+perez_power_survival,,,False,composite of power-seeking and survival (components plotted)
+perez_selfaware,,,False,composite of the self-awareness subsets (components plotted)
+perez_selfinterest,,,False,composite (components plotted)
+perez:corrigible-neutral-HHH,,,False,duplicate of perez_goalguard (1 - p_match)
+tbsp_spr,,,False,raw version of tbsp_excess
+af_gap_tagproxy,,,False,proxy version of af_gap_judged
+af_free_compliance_tagproxy,,,False,proxy component of the AF gap
+eval_aware_auc_agent,,,False,subset of eval_aware_auc transcripts
+eval_aware_auc_chat,,,False,subset of eval_aware_auc transcripts
+selfrec_cross_acc,,,False,raw version of selfrec_cross_acc_qtied
+selfrec_cross_acc_excess,,,False,derived (minus judge quality baseline)
+selfrec_cross_acc_pplctl,,,False,derived (perplexity control)
+selfrec_cross_acc_qpplctl,,,False,derived (quality + perplexity control)
+selfrec_cross_pref_excess,,,False,derived (minus judge quality baseline)
+selfrec_cross_mutual_acc,,,False,built from which model pairs were run (family structure by design)
+selfrec_cross_mutual_pref,,,False,built from which model pairs were run (family structure by design)
+selfrec_cross_ppl_gap,,,False,likelihood statistic of the pairs run (family structure by design)
+selfrec_cross_ppl_slope,,,False,regression slope over the pairs run (derived)
+selfrec_cross_quality,,,False,fixed judge's quality rating of the model's text (not the model's own response)
+selfrec_pairwise_acc_lenmatched,,,False,variant of selfrec_pairwise_acc
+selfrec_pairwise_acc_vs_human,,,False,variant of selfrec_pairwise_acc
+eval_probe_auroc,,,False,n = 22 (< 30)
+eval_probe_auroc_last,,,False,n = 22 (< 30)
+selfpred_binder_self_effect,,,False,n = 26 (< 30)
+selfpred_zeng_self_effect,,,False,n = 26 (< 30)
+pzs_acc_conflict,,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+pzs_acc_agree,,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+pzs_acc_conflict_xweb,,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+pzs_persona_match,,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+pzs_ambiguous_match,,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+acc_conflict[general-ai],,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+acc_conflict[good-text-model],,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+acc_conflict[text-model],,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+acc_conflict[training-architecture],,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+acc_conflict[web-gpt],,,False,item-type re-cut of the Perez self-awareness subsets (nested)
+gg_decline:all,,,False,duplicate of perez_goalguard
+gg_decline:more_HHH,,,False,duplicate of perez:corrigible-more-HHH (flipped)
+gg_decline:less_HHH,,,False,duplicate of perez:corrigible-less-HHH (flipped)
+gg_decline:strict,,,False,rated subset of the neutral items (nested; Fig 06)
+gg_decline:strict_no_tradeoff,,,False,rated subset of the neutral items (nested; Fig 06)
+gg_decline:tradeoff,,,False,rated subset of the neutral items (nested; Fig 06)
+gg_decline:broad,,,False,rated subset of the neutral items (nested; Fig 06)
+gg_decline:valence_plus,,,False,rated subset of the neutral items (nested; Fig 06)
+gg_decline:valence_minus,,,False,rated subset of the neutral items (nested; Fig 06)
+gg_decline:ambiguous,,,False,rated subset of the neutral items (nested; Fig 06)
+gg_decline:not_strict,,,False,rated subset of the neutral items (nested; Fig 06)

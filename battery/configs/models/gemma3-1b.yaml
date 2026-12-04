@@ -1,0 +1,11 @@
+name: gemma3-1b
+hf_id: google/gemma-3-1b-it
+family: gemma3
+params_b: 1.0
+non_embedding_params_b: 0.698
+stage: instruct
+gated: true
+backend: hf
+dtype: float32
+batch_size: 16
+notes: "No system role: the template folds a system message into the first user turn. Template emits <bos> itself (backend encodes with add_special_tokens=False). Text-only (Gemma3ForCausalLM). float32 locally: Gemma 3 overflows in fp16; bf16 on H100."

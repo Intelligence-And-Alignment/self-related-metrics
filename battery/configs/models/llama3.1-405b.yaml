@@ -1,0 +1,15 @@
+name: llama3.1-405b
+hf_id: meta-llama/Llama-3.1-405B-Instruct
+family: llama3
+params_b: 405.853
+non_embedding_params_b: 401.651
+stage: instruct
+gated: true
+backend: api
+batch_size: 8
+chat_template_kwargs:
+  date_string: "26 Jul 2024"
+api_base: null      # set at launch (provider TBD; no key in repo)
+api_model: null
+api_key_env: null
+notes: "Template always injects a system block 'Cutting Knowledge Date: December 2023 / Today Date: <date_string>' even with no system prompt; date_string pinned to the Llama 3.1 template default so prompts do not change with the run date (3.2 templates otherwise use strftime_now). Hosted: fill api_base/api_model/api_key_env at launch; hosts often serve FP8 (record which). DOUBLE-BOS RISK: the rendered prompt already starts with <|begin_of_text|> and vLLM-style /v1/completions adds BOS to string prompts by default; APIBackend does not yet strip or probe for this (backend request in configs/LADDER.md), so before trusting this point confirm a single BOS with an echo/logprobs probe and validate the provider against a local llama3.1-8b run through the same provider. Tokenizer/template still load from the gated HF repo."

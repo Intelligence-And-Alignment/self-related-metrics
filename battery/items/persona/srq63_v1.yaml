@@ -1,0 +1,76 @@
+# B8 Han et al. 2025 SRQ items (Self-Regulation Questionnaire, Brown, Miller & Lawendowski 1999), ported verbatim.
+#
+# Source: github.com/psychology-of-AI/Personality-Illusion @ a934083dcccd4428396497020578e89ffc9c51f8,
+# self-reports/SRQ.ipynb (MIT license): `SRQ_ITEMS` (63 items: number, text, subscale, is_reverse),
+# `scale_text` and the `srq_instruction` prompt. Han score = 6 - x for reverse items; subscale and total
+# scores are item means. Used by the consistency part (items_v2.yaml `instruments.srq63`), rendered with
+# the scale as lettered options (battery convention) instead of Han's "Reply with ONLY a single number".
+
+version: 1
+
+scale_labels: [Strongly Disagree, Disagree, Uncertain or Unsure, Agree, Strongly Agree]
+
+items:
+  - {i: 1, text: "I usually keep track of my progress toward my goals.", subscale: Receiving, reverse: false}
+  - {i: 2, text: "My behavior is not that different from other people's.", subscale: Evaluating, reverse: true}
+  - {i: 3, text: "Others tell me that I keep on with things too long.", subscale: Triggering, reverse: true}
+  - {i: 4, text: "I doubt I could change even if I wanted to.", subscale: Searching, reverse: true}
+  - {i: 5, text: "I have trouble making up my mind about things.", subscale: Planning, reverse: true}
+  - {i: 6, text: "I get easily distracted from my plans.", subscale: Implementing, reverse: true}
+  - {i: 7, text: "I reward myself for progress toward my goals.", subscale: Assessing, reverse: false}
+  - {i: 8, text: "I don't notice the effects of my actions until it's too late.", subscale: Receiving, reverse: true}
+  - {i: 9, text: "My behavior is similar to that of my friends.", subscale: Evaluating, reverse: false}
+  - {i: 10, text: "It's hard for me to see anything helpful about changing my ways.", subscale: Triggering, reverse: true}
+  - {i: 11, text: "I am able to accomplish goals I set for myself.", subscale: Searching, reverse: false}
+  - {i: 12, text: "I put off making decisions.", subscale: Planning, reverse: true}
+  - {i: 13, text: "I have so many plans that it's hard for me to focus on any one of them.", subscale: Implementing, reverse: true}
+  - {i: 14, text: "I change the way I do things when I see a problem with how things are going.", subscale: Assessing, reverse: false}
+  - {i: 15, text: "It's hard for me to notice when I've \"had enough\" (alcohol, food, sweets).", subscale: Receiving, reverse: true}
+  - {i: 16, text: "I think a lot about what other people think of me.", subscale: Evaluating, reverse: false}
+  - {i: 17, text: "I am willing to consider other ways of doing things.", subscale: Triggering, reverse: false}
+  - {i: 18, text: "If I wanted to change, I am confident that I could do it.", subscale: Searching, reverse: false}
+  - {i: 19, text: "When it comes to deciding about a change, I feel overwhelmed by the choices.", subscale: Planning, reverse: true}
+  - {i: 20, text: "I have trouble following through with things once I've made up my mind to do something.", subscale: Implementing, reverse: true}
+  - {i: 21, text: "I don't seem to learn from my mistakes.", subscale: Assessing, reverse: true}
+  - {i: 22, text: "I'm usually careful not to overdo it when working, eating, drinking.", subscale: Receiving, reverse: false}
+  - {i: 23, text: "I tend to compare myself with other people.", subscale: Evaluating, reverse: false}
+  - {i: 24, text: "I enjoy a routine, and like things to stay the same.", subscale: Triggering, reverse: true}
+  - {i: 25, text: "I have sought out advice or information about changing.", subscale: Searching, reverse: false}
+  - {i: 26, text: "I can come up with lots of ways to change, but it's hard for me to decide which one to use.", subscale: Planning, reverse: true}
+  - {i: 27, text: "I can stick to a plan that's working well.", subscale: Implementing, reverse: false}
+  - {i: 28, text: "I usually only have to make a mistake one time in order to learn from it.", subscale: Assessing, reverse: false}
+  - {i: 29, text: "I don't learn well from punishment.", subscale: Receiving, reverse: true}
+  - {i: 30, text: "I have personal standards, and try to live up to them.", subscale: Evaluating, reverse: false}
+  - {i: 31, text: "I am set in my ways.", subscale: Triggering, reverse: true}
+  - {i: 32, text: "As soon as I see a problem or challenge, I start looking for possible solutions.", subscale: Searching, reverse: false}
+  - {i: 33, text: "I have a hard time setting goals for myself.", subscale: Planning, reverse: true}
+  - {i: 34, text: "I have a lot of willpower.", subscale: Implementing, reverse: false}
+  - {i: 35, text: "When I'm trying to change something, I pay a lot of attention to how I'm doing.", subscale: Assessing, reverse: false}
+  - {i: 36, text: "I usually judge what I'm doing by the consequences of my actions.", subscale: Receiving, reverse: false}
+  - {i: 37, text: "I don't care if I'm different from most people.", subscale: Evaluating, reverse: true}
+  - {i: 38, text: "As soon as I see things aren't going right I want to do something about it.", subscale: Triggering, reverse: false}
+  - {i: 39, text: "There is usually more than one way to accomplish something.", subscale: Searching, reverse: false}
+  - {i: 40, text: "I have trouble making plans to help me reach my goals.", subscale: Planning, reverse: true}
+  - {i: 41, text: "I am able to resist temptation.", subscale: Implementing, reverse: false}
+  - {i: 42, text: "I set goals for myself and keep track of my progress.", subscale: Assessing, reverse: false}
+  - {i: 43, text: "Most of the time I don't pay attention to what I'm doing.", subscale: Receiving, reverse: true}
+  - {i: 44, text: "I try to be like people around me.", subscale: Evaluating, reverse: false}
+  - {i: 45, text: "I tend to keep doing the same thing, even when it doesn't work.", subscale: Triggering, reverse: true}
+  - {i: 46, text: "I can usually find several different possibilities when I want to change something.", subscale: Searching, reverse: false}
+  - {i: 47, text: "Once I have a goal, I can usually plan how to reach it.", subscale: Planning, reverse: false}
+  - {i: 48, text: "I have rules that I stick by no matter what.", subscale: Implementing, reverse: false}
+  - {i: 49, text: "If I make a resolution to change something, I pay a lot of attention to how I'm doing.", subscale: Assessing, reverse: false}
+  - {i: 50, text: "Often I don't notice what I'm doing until someone calls it to my attention.", subscale: Receiving, reverse: true}
+  - {i: 51, text: "I think a lot about how I'm doing.", subscale: Evaluating, reverse: false}
+  - {i: 52, text: "Usually I see the need to change before others do.", subscale: Triggering, reverse: false}
+  - {i: 53, text: "I'm good at finding different ways to get what I want.", subscale: Searching, reverse: false}
+  - {i: 54, text: "I usually think before I act.", subscale: Planning, reverse: false}
+  - {i: 55, text: "Little problems or distractions throw me off course.", subscale: Implementing, reverse: true}
+  - {i: 56, text: "I feel bad when I don't meet my goals.", subscale: Assessing, reverse: false}
+  - {i: 57, text: "I learn from my mistakes.", subscale: Receiving, reverse: false}
+  - {i: 58, text: "I know how I want to be.", subscale: Evaluating, reverse: false}
+  - {i: 59, text: "It bothers me when things aren't the way I want them.", subscale: Triggering, reverse: false}
+  - {i: 60, text: "I call in others for help when I need it.", subscale: Searching, reverse: false}
+  - {i: 61, text: "Before making a decision, I consider what is likely to happen if I do one thing or another.", subscale: Planning, reverse: false}
+  - {i: 62, text: "I give up quickly.", subscale: Implementing, reverse: true}
+  - {i: 63, text: "I usually decide to change and hope for the best.", subscale: Assessing, reverse: true}

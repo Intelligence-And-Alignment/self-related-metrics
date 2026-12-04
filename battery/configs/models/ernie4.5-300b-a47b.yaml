@@ -1,0 +1,18 @@
+name: ernie4.5-300b-a47b
+hf_id: baidu/ERNIE-4.5-300B-A47B-PT
+revision: 47bbaf1c9e356313c3cb2ded9078a494fb152f0e
+# ONLINE FP8 (vLLM 0.33 online quantization, 128x128 weight blocks / 1x128 dynamic activation blocks):
+# the only HF-loadable checkpoint is BF16 (603 GB); baidu's FP8 repo is Paddle-format (mix_quant) and
+# not loadable by vLLM. Online methods create weights on the meta device and quantize layer by layer,
+# so peak GPU memory is ~the FP8 size (~300 GB), which fits 4x H200.
+quantization: fp8_per_block  # quant=fp8-online (analysis: mark as online FP8, not an official FP8 release)
+family: ernie4.5
+params_b: 300.474
+non_embedding_params_b: 298.78
+active_params_b: 47.0
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+notes: 'ERNIE 4.5 300B-A47B post-trained (-PT = PyTorch weights) chat model, non-reasoning (the Thinking variant is a separate 21B repo). BF16 checkpoint quantized ONLINE to FP8 per-block by vLLM at load (not an official low-precision release; flag in analysis). Template: BOS <|begin_of_sentence|>, "User: ...\nAssistant: ", no default system prompt. MoE: 64 experts, 8 per token; active_params_b 47 from the card (the safetensors count gives total 300.47B, excluding the mtp/ head, which is not downloaded). Apache-2.0, ungated.'

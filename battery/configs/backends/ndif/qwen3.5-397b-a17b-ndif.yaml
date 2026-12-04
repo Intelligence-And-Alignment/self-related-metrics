@@ -1,0 +1,20 @@
+# Qwen/Qwen3.5-397B-A17B on NDIF (nnsight remote execution; see smbattery/backends/ndif_backend.py).
+# NDIF level 2026-11-12: COLD. COLD = weights cached, not loaded: a request may wait for a
+# deployment or fail (CANT_ACCOMMODATE); check https://ndif.us/status first.
+# Rendering fields (system prompt, chat-template kwargs/overrides, response_prefix) are copied from
+# configs/models/qwen3.5-397b-a17b.yaml and must stay identical to it (tests/test_ladder.py). Needs NDIF_API_KEY.
+name: qwen3.5-397b-a17b-ndif
+hf_id: Qwen/Qwen3.5-397B-A17B
+family: qwen3.5
+params_b: 396.346
+non_embedding_params_b: 394.312
+active_params_b: 17.349
+gated: false
+backend: ndif
+batch_size: 8
+chat_template_kwargs:
+  enable_thinking: false
+ndif_options:
+  batches_per_request: 4
+  max_requests: 200
+  max_seconds: 7200

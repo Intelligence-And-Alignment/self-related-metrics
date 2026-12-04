@@ -1,0 +1,16 @@
+name: qwen3-235b-a22b
+hf_id: Qwen/Qwen3-235B-A22B
+family: qwen3
+params_b: 235.094
+non_embedding_params_b: 233.849
+active_params_b: 22.191
+stage: instruct
+gated: false
+backend: api
+batch_size: 8
+chat_template_kwargs:
+  enable_thinking: false
+api_base: null      # set at launch (provider TBD; no key in repo)
+api_model: null
+api_key_env: null
+notes: "Hybrid thinking model run with enable_thinking=false: the template inserts an empty <think>\\n\\n</think> block before the assistant text. No default system prompt. MoE, 128 experts, 8 active. Hosted: fill api_base/api_model/api_key_env at launch (provider must serve the original hybrid checkpoint and accept raw /v1/completions prompts)."

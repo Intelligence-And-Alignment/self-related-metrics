@@ -1,0 +1,19 @@
+name: falcon-h1-34b
+hf_id: tiiuae/Falcon-H1-34B-Instruct
+family: falcon-h1
+params_b: 33.643
+non_embedding_params_b: 30.969
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 8
+# vLLM 0.33 hybrid (Mamba) layers need one cache block per decode sequence (cf. qwen3.5, smb-r1d).
+# 34B: the Mamba-2 SSD prefill scan allocates ~4.8 MB per batched token (39 GB at the default 8192 batched
+# tokens: OOM in vLLM's profile run on 96 GB, 2026-11-13 smb-bA-big); 2048 keeps it ~10 GB (chunked prefill).
+# Each decode sequence also pins one Mamba state block (~143 MB at 34B): 256 seqs asked 36.6 GiB with
+# ~31 GiB free after the 63 GiB weights (KV-cache allocation OOM, same pod); 64 seqs need ~9 GiB.
+vllm_kwargs:
+  max_num_seqs: 64
+  max_num_batched_tokens: 2048
+notes: 'Falcon-H1 Instruct (2025-05, TII Falcon License 2.0, an Apache-2.0 derivative with an acceptable-use policy; not gated). Hybrid attention + Mamba-2 heads in parallel in every layer (FalconH1ForCausalLM). Plain ChatML template, no default system prompt, emits the BOS token; no reasoning mode. Falcon-H1R (reasoning) and Falcon-H1-Tiny (2026, <=0.6B) are separate later releases and are not on this ladder.'

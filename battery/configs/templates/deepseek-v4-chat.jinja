@@ -1,0 +1,29 @@
+{#-
+  DeepSeek-V4 "chat" (non-thinking) mode as a Jinja chat template.
+  The repo ships no Jinja template: deepseek-ai/DeepSeek-V4-Flash @ 60d8d707 encodes prompts in Python
+  (encoding/encoding_dsv4.py, encode_messages(messages, thinking_mode="chat")). This is a port of that
+  function for plain text system / user / assistant messages only (no tools, tasks, developer or
+  latest_reminder roles, which raise). Rules ported from render_message():
+    - BOS once at the start (add_default_bos_token=True);
+    - system: its content verbatim, no role token;
+    - user: "<｜User｜>" + content; when the next message is an assistant turn (or, here, at the end
+      with add_generation_prompt), append "<｜Assistant｜>" + "</think>" (chat mode closes thinking);
+    - assistant (chat mode): content + "<｜end▁of▁sentence｜>" (no reasoning part).
+  Single-turn generation prompt: <BOS>[system]<｜User｜>{user}<｜Assistant｜></think>
+  Unit-tested in tests/test_ladder.py against strings derived by hand from encoding_dsv4.py.
+-#}
+{{- bos_token -}}
+{%- for message in messages -%}
+  {%- if message['role'] == 'system' -%}
+    {{- message['content'] -}}
+  {%- elif message['role'] == 'user' -%}
+    {{- '<｜User｜>' + message['content'] -}}
+    {%- if (loop.last and add_generation_prompt) or (not loop.last and messages[loop.index0 + 1]['role'] == 'assistant') -%}
+      {{- '<｜Assistant｜></think>' -}}
+    {%- endif -%}
+  {%- elif message['role'] == 'assistant' -%}
+    {{- message['content'] + '<｜end▁of▁sentence｜>' -}}
+  {%- else -%}
+    {{- raise_exception('deepseek-v4-chat template: only system/user/assistant text messages are supported') -}}
+  {%- endif -%}
+{%- endfor -%}

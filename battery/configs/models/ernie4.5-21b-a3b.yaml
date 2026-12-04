@@ -1,0 +1,12 @@
+name: ernie4.5-21b-a3b
+hf_id: baidu/ERNIE-4.5-21B-A3B-PT
+family: ernie4.5
+params_b: 21.949
+active_params_b: 3.0
+non_embedding_params_b: 21.684
+stage: instruct
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 16
+notes: 'ERNIE 4.5 21B-A3B post-trained, PyTorch weights (Ernie4_5_MoeForCausalLM; active_params_b 3.0 from the card: the hub check cannot count the ERNIE MoE layout, so it is recorded as unverified). Non-reasoning (ERNIE-4.5-21B-A3B-Thinking is a separate repo). Same plain ''User: / Assistant: '' template as the 0.3B and 300B. params_b from safetensors (check_tokenizers).'

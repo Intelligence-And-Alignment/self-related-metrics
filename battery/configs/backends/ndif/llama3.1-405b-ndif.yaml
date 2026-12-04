@@ -1,0 +1,17 @@
+# Llama-3.1-405B-Instruct on NDIF (nnsight remote execution; see smbattery/backends/ndif_backend.py).
+# Needs NDIF_API_KEY and HF_TOKEN (gated tokenizer) in .env. No local GPU is used.
+# Limits are per smbattery.run invocation (all tasks together); prefer one task per invocation.
+# Default Perez subsets: ~150 requests at 64 prompts/request; identity: 15 requests.
+name: llama3.1-405b
+hf_id: meta-llama/Llama-3.1-405B-Instruct
+family: llama3
+params_b: 405.9
+backend: ndif
+gated: true
+chat_template_kwargs:
+  date_string: "26 Jul 2024"   # same pin as configs/models (equals the 3.1 template default)
+batch_size: 16            # prompts per forward
+ndif_options:
+  batches_per_request: 4  # forwards per remote job (64 prompts)
+  max_requests: 200       # hard limit on remote jobs; a call that would exceed it refuses to start
+  max_seconds: 7200       # hard wall-time limit, enforced mid-request (stuck jobs are abandoned)

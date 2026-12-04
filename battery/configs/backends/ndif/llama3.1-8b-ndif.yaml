@@ -1,0 +1,15 @@
+# Llama-3.1-8B-Instruct on NDIF: the shared rung for scripts/ndif_crosscheck.py (vs an hf run of
+# the same model) and the bottom of the NDIF Llama-3.1 curve. See llama3.1-405b-ndif.yaml.
+name: llama3.1-8b-ndif
+hf_id: meta-llama/Llama-3.1-8B-Instruct
+family: llama3
+params_b: 8.03
+backend: ndif
+gated: true
+chat_template_kwargs:
+  date_string: "26 Jul 2024"   # same pin as configs/models (equals the 3.1 template default)
+batch_size: 16
+ndif_options:
+  batches_per_request: 4
+  max_requests: 200
+  max_seconds: 7200

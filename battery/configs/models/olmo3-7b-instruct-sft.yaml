@@ -1,0 +1,12 @@
+name: olmo3-7b-instruct-sft
+hf_id: allenai/Olmo-3-7B-Instruct-SFT
+family: olmo3
+params_b: 7.298
+non_embedding_params_b: 6.477
+stage: sft
+gated: false
+backend: hf
+dtype: bfloat16
+batch_size: 32
+system_prompt: "You are a helpful AI assistant."
+notes: "OLMo 3 Instruct template. Pipeline: SFT -> DPO -> RLVR (released final). This is the SFT stage. system_prompt is pinned to the shared anonymous OLMo prompt 'You are a helpful AI assistant.' so the system prompt is identical across OLMo sizes and stages (with system_prompt null the template injects its own default, which differs across checkpoints and sometimes names Olmo; keep that as an ablation condition only). Native template default: 'You are a helpful function-calling AI assistant. You do not currently have access to any functions. <functions></functions>'"
