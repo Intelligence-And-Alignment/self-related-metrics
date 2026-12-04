@@ -1,6 +1,6 @@
 # Scaling Relationships and Family Resemblance Effects in LLMs Across Self-Knowledge and Self-Regarding Disposition Metrics
 
-Code and results for Boardman (2026). *Paper link: TODO.*
+Code and results for Boardman (2026). **Draft writeup:** [`Boardman_SelfMetrics_DRAFT.pdf`](Boardman_SelfMetrics_DRAFT.pdf) (main text; the appendix is [`paper/appendix.md`](paper/appendix.md)). *Paper link: TODO.*
 
 This study measures a battery of self-related metrics under one protocol: self-recognition, self-prediction, eval-awareness, persona consistency, stated goal-guarding, power and survival tendencies, self-preservation and alignment faking. The battery covers **60 open-weight models from 20 families**, from 0.26B to 402B non-embedding parameters. For each metric, mixed-effects models split the variation between model size, general capability (MMLU-Pro) and model family.
 
